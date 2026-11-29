@@ -53,6 +53,6 @@
       url: 'https://uniplanner-api.mariomonterisi.workers.dev/v1/feedback'
     },
     // informativa privacy pubblica, pubblicata con la pagina di download
-    privacy: 'https://lordmarte-a669.github.io/sciamn/privacy.html'
+    privacy: 'https://sciamn.mountrose.it/privacy.html'
   };
 });
