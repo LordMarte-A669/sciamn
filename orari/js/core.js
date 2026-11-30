@@ -105,18 +105,6 @@
     return [c.n, c.s, c.y && c.y + '° anno', c.g].filter(Boolean).join(' · ');
   }
 
-  // Link incollato dall'utente (URL del calendario pubblico, anche con il "//" doppio delle pagine
-  // del Politecnico) → { a, l }. Un id nudo vale per `ateneoDefault`. null se non è un link UP di
-  // un ateneo che conosciamo (di un altro ateneo non sapremmo host e clienteId).
-  function parseLinkCalendario(text, ateneoDefault) {
-    const t = String(text || '').trim();
-    const id = (/linkCalendarioId=([0-9a-f]{24})/i.exec(t) || [])[1] || (/^[0-9a-f]{24}$/i.test(t) ? t : null);
-    if (!id) return null;
-    const host = (/^https?:\/\/([^\/?#]+)/i.exec(t) || [])[1];
-    const a = host ? Object.keys(CONFIG.atenei).filter((k) => CONFIG.atenei[k].host === host.toLowerCase()).pop() : ateneoDefault && own(CONFIG.atenei, ateneoDefault) && ateneoDefault;
-    return a ? { a, l: id.toLowerCase() } : null;
-  }
-
   const senzaAccenti = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
   // Distanza di modifica con scambio di lettere vicine ("infromatica" è a 1 da "informatica").
@@ -559,6 +547,17 @@
     const set = new Set();
     for (const ev of applyFilters(events, { ...f, indirizzo: '', miei: null, search: '' })) for (const i of ev.indirizzi || []) set.add(i);
     return Array.from(set).sort((a, b) => a.localeCompare(b, 'it'));
+  }
+
+  // Quali suggerimenti mostrare sotto un campo (UI.campo, opt.suggerimenti): al massimo 4 voci che contengono il testo
+  // scritto, prima quelle che cominciano così. Se il testo è già una voce (il valore di partenza, o uno appena
+  // scelto), le alternative: le altre voci, nell'ordine dato.
+  function filtraSuggerimenti(voci, testo) {
+    const t = String(testo || '').trim().toLowerCase();
+    const cerca = voci.some((v) => v.toLowerCase() === t) ? '' : t;
+    const altre = voci.filter((v) => v.toLowerCase() !== t && v.toLowerCase().includes(cerca));
+    const inizio = (v) => v.toLowerCase().startsWith(cerca);
+    return altre.filter(inizio).concat(altre.filter((v) => !inizio(v))).slice(0, 4);
   }
 
   /* ---------- raggruppamento e stato ---------- */
@@ -1119,7 +1118,7 @@
   return {
     CONFIG, CATALOGO, TIPI,
     dayKey, parseDayKey, addDays, startOfWeek, fmtTime,
-    chiaveCorso, calendario, calendariValidi, etichettaCalendario, parseLinkCalendario, cercaCorsi, siglaCorso, MAX_RISULTATI, risultatiScelta, tipiCorsi, DIPARTIMENTI, dipartimentiCorsi, paginaCorso, anniPerCalendari, endpoint,
+    chiaveCorso, calendario, calendariValidi, filtraSuggerimenti, etichettaCalendario, cercaCorsi, siglaCorso, MAX_RISULTATI, risultatiScelta, tipiCorsi, DIPARTIMENTI, dipartimentiCorsi, paginaCorso, anniPerCalendari, endpoint,
     buildRequestBody, corpoRichiesta, intervalloSettimana, TETTO_PUBBLICA, urlPubblico, urlAula, dimezza, auleDaChiedere, eventiDelCalendario, daRicontrollare, conSospese, prettyName, titleCase, cleanPartizione, indirizziDa, normalizeEvent, normalizePublicEvent, normalizeResponse, normalizePublicResponse, mergeEvents, dndWindows,
     rangeContains, partitionMatches, passes, applyFilters, listSubjects, listIndirizzi,
     groupByDay, nowState, minutesUntil, diffSchedules, toICS, foldLine,
