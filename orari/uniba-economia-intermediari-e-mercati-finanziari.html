@@ -38,7 +38,7 @@
   </ol></nav>
   <h1 class="m-0 mt-2 font-titolo text-2xl leading-[1.05] tracking-tight text-balance uppercase lg:text-[2rem]">Economia degli intermediari e dei mercati finanziari</h1>
   <p class="mt-1.5 mb-0 max-w-[40rem] text-base text-ink-2">Orario delle lezioni di Economia degli intermediari e dei mercati finanziari, laurea magistrale dell'Università di Bari (UniBA), <span id="periodo">dal 30 novembre all'11 dicembre 2026</span>, giorno per giorno con ora, aula e docente.</p>
-  <p class="mt-1 mb-0 text-[0.9375rem] text-ink-2">Dal calendario pubblico UniBA, <span id="aggiornato">aggiornato il 1 dicembre 2026 alle 20:22</span>.</p>
+  <p class="mt-1 mb-0 text-[0.9375rem] text-ink-2">Dal calendario pubblico UniBA, <span id="aggiornato">aggiornato il 1 dicembre 2026 alle 23:57</span>.</p>
 
 
 </header>
@@ -455,7 +455,8 @@
       stato.canale = c;
       premi('[data-scegli-canale]', c, 'data-scegli-canale');
       if (c) document.body.setAttribute('data-canale-scelto', c); else document.body.removeAttribute('data-canale-scelto');
-      tutti('li[data-canale]').forEach(function (li) { li.hidden = !!c && li.getAttribute('data-canale') !== c; });
+      // la scelta è una fascia di cognome: resta ogni lezione il cui canale la comprende (A–K per chi sceglie E–K)
+      tutti('li[data-canale]').forEach(function (li) { li.hidden = !!c && !OrariSettimane.canaleComprende(li.getAttribute('data-canale'), c); });
       // un giorno svuotato dal canale dice «Nessuna lezione», e nella striscia il suo numero si spegne
       tutti('section.giorno').forEach(function (d) {
         var vuoto = !d.querySelector('li:not([hidden])');

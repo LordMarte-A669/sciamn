@@ -159,16 +159,18 @@ function pulsantiSettimana(lunedi, settimane) {
 }
 
 // Il canale si sceglie solo con JavaScript (i pulsanti nascondono le righe degli altri): senza, la fascia
-// resta nascosta e ogni riga dice il suo canale.
-function fasciaCanale(canali) {
-  if (canali.length < 2) return '';
+// resta nascosta e ogni riga dice il suo canale. I pulsanti sono le fasce di cognome (S.fasceCognome), non i
+// canali: dove la divisione cambia tra insegnamenti sono fino a cinque, e la fascia va a capo sotto «Canale».
+function fasciaCanale(fasce) {
+  if (fasce.length < 2) return '';
+  const nome = (f) => (f.charAt(0) === f.charAt(2) ? f.charAt(0) : f.replace('-', '–'));
   const pulsante = (valore, testo, premuto) => '<button type="button" data-scegli-canale="' + esc(valore) + '" aria-pressed="' + premuto + '"' +
     ' class="' + SEGMENTO + ' aria-pressed:bg-ink aria-pressed:text-bg">' + esc(testo) + '</button>';
   return [
-    '<div id="canale" hidden class="flex items-center justify-between gap-3">',
+    '<div id="canale" hidden class="flex flex-wrap items-center justify-between gap-3">',
     '  <span id="canale-nome" class="text-base">Canale<span class="sr-only">, per iniziale del cognome</span></span>',
-    '  <div role="group" aria-labelledby="canale-nome" class="flex gap-0.5 bg-panel p-0.5">',
-    '    ' + pulsante('', 'Tutti', true) + canali.map((c) => pulsante(c, c.replace('-', '–'), false)).join(''),
+    '  <div role="group" aria-labelledby="canale-nome" class="flex flex-wrap gap-0.5 bg-panel p-0.5">',
+    '    ' + pulsante('', 'Tutti', true) + fasce.map((f) => pulsante(f, nome(f), false)).join(''),
     '  </div>',
     '</div>'
   ].join('\n');
@@ -200,7 +202,7 @@ function agenda(eventi, lunedi, settimane) {
     html,
     schede: schedeAnni(gruppi),
     settimane: gruppi.length ? pulsantiSettimana(lunedi, settimane) : '',
-    fascia: fasciaCanale(canali),
+    fascia: fasciaCanale(S.fasceCognome(eventi)),
     periodo,
     canali,
     vuota: !gruppi.length

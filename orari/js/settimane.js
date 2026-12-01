@@ -120,6 +120,28 @@ function canali(eventi) {
   return Array.from(new Set(eventi.map(canaleDi).filter(Boolean))).sort();
 }
 
+/** Le fasce di cognome da far scegliere: gli intervalli disgiunti tagliati dove comincia o finisce un canale,
+ *  solo sulle lettere che qualche canale copre (A-D, A-K, E-M, L-Z, N-Z → A-D, E-K, L-M, N-Z). Perché non i
+ *  canali stessi: in Informatica, Lingue e Farmacia la divisione cambia tra anni e insegnamenti, e chi sceglieva
+ *  «A–D» perdeva le lezioni «A–K», che sono anche sue (#79). Ogni fascia sta tutta dentro o tutta fuori da ogni
+ *  canale; con una sola divisione (A-K, L-Z) fasce e canali coincidono. */
+function fasceCognome(eventi) {
+  const intervalli = canali(eventi).map((c) => [c.codePointAt(0), c.codePointAt(2)]);
+  const tagli = Array.from(new Set(intervalli.flatMap(([da, a]) => [da, a + 1]))).sort((x, y) => x - y);
+  const fasce = [];
+  for (let i = 0; i < tagli.length - 1; i++) {
+    const da = tagli[i];
+    const a = tagli[i + 1] - 1;
+    if (intervalli.some(([x, y]) => x <= da && a <= y)) fasce.push(String.fromCodePoint(da) + '-' + String.fromCodePoint(a));
+  }
+  return fasce;
+}
+
+/** Il canale 'A-K' comprende la fascia 'E-K'? Stessa regola dell'app (core.js, rangeContains): conta il cognome. */
+function canaleComprende(canale, fascia) {
+  return canale.charAt(0) <= fascia.charAt(0) && fascia.charAt(2) <= canale.charAt(2);
+}
+
 /** Lezioni normalizzate (core.normalizePublicResponse) → per anno di corso, per settimana, per giorno:
  *  [{ anno, settimane: [{ lunedi, giorni: [{ giorno, lezioni }] }] }]. Anno null = 0 (lezioni senza
  *  anno, per esempio i corsi a scelta), in fondo. Le settimane senza lezioni restano, con giorni vuoti. */
@@ -147,5 +169,5 @@ function giorniDellaSettimana(eventi, lunedi) {
   }));
 }
 
-return { giornoRoma, oraRoma, piuGiorni, primoLunedi, intervallo, etichettaGiorno, giornoBreve, numeroGiorno, dataLunga, annoAccademico, dalAl, dalAlBreve, canaleDi, canali, raggruppa };
+return { giornoRoma, oraRoma, piuGiorni, primoLunedi, intervallo, etichettaGiorno, giornoBreve, numeroGiorno, dataLunga, annoAccademico, dalAl, dalAlBreve, canaleDi, canali, fasceCognome, canaleComprende, raggruppa };
 });
