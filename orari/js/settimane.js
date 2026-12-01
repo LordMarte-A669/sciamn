@@ -67,14 +67,16 @@ function dataLunga(ymd) {
 }
 
 /** Da lunedì a `ultimo` (venerdì o sabato) → «dal 26 al 30 ottobre 2026», «dal 28 settembre al 2 ottobre
- *  2026», «dal 29 dicembre 2025 al 2 gennaio 2026». */
+ *  2026», «dal 29 dicembre 2025 al 2 gennaio 2026», «dal 30 novembre all'11 dicembre 2026» (all' davanti a 1, 8 e
+ *  11, che si leggono con la vocale: fino al 30/11/2026 era «al 11»). */
 function dalAl(lunedi, ultimo) {
   const a = aGiorno(lunedi);
   const b = aGiorno(ultimo);
   let primo = String(a.getUTCDate());
   if (a.getUTCMonth() !== b.getUTCMonth()) primo += ' ' + MESI[a.getUTCMonth()];
   if (a.getUTCFullYear() !== b.getUTCFullYear()) primo += ' ' + a.getUTCFullYear();
-  return 'dal ' + primo + ' al ' + dataLunga(ultimo);
+  const g = b.getUTCDate();
+  return 'dal ' + primo + (g === 1 || g === 8 || g === 11 ? " all'" : ' al ') + dataLunga(ultimo);
 }
 
 /** 'AAAA-MM-GG' → «2026/2027»: l'anno accademico comincia il 1° settembre. */

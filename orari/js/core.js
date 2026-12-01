@@ -1016,13 +1016,13 @@
 
   // Gli stessi limiti del Worker (worker/src/feedback.js): un test li confronta. Qui servono per
   // dire subito all'utente cosa non va; il Worker rivalida comunque.
-  const LIMITI_FEEDBACK = { testoMin: 10, testoMax: 1000, contatto: 100, versione: 20, corsi: 5, corso: 60, corpo: 4096 };
+  const LIMITI_FEEDBACK = { testoMin: 1, testoMax: 1000, contatto: 100, versione: 20, corsi: 5, corso: 60, corpo: 4096 };
 
   function validaFeedback(form) {
     const L = LIMITI_FEEDBACK;
     if (!['problema', 'corso', 'idea'].includes(form.tipo)) return 'Scegli che tipo di segnalazione è.';
     const t = String(form.testo || '').trim();
-    if (t.length < L.testoMin) return 'Scrivi almeno ' + L.testoMin + ' caratteri.';
+    if (t.length < L.testoMin) return 'Scrivi il messaggio.';
     if (t.length > L.testoMax) return 'Massimo ' + L.testoMax + ' caratteri.';
     if (String(form.contatto || '').trim().length > L.contatto) return 'Il contatto è troppo lungo (massimo ' + L.contatto + ').';
     return null;
