@@ -38,14 +38,21 @@
   </ol></nav>
   <h1 class="m-0 mt-2 font-titolo text-2xl leading-[1.05] tracking-tight text-balance uppercase lg:text-[2rem]">Economia, finanza e impresa</h1>
   <p class="mt-1.5 mb-0 max-w-[40rem] text-base text-ink-2">Orario delle lezioni di Economia, finanza e impresa, laurea magistrale dell'Università di Bari (UniBA), <span id="periodo">dal 30 novembre all'11 dicembre 2026</span>, giorno per giorno con ora, aula e docente.</p>
-  <p class="mt-1 mb-0 text-[0.9375rem] text-ink-2">Dal calendario pubblico UniBA, <span id="aggiornato">aggiornato il 1 dicembre 2026 alle 23:57</span>.</p>
+  <p class="mt-1 mb-0 text-[0.9375rem] text-ink-2">Dal calendario pubblico UniBA, <span id="aggiornato">aggiornato il 3 dicembre 2026 alle 5:07</span>.</p>
 
 
 </header>
 <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 lg:mt-7">
   <div id="schede" class="max-lg:w-full"><nav aria-label="Anni di corso" class="flex gap-0.5 bg-panel p-0.5"><a href="#anno-1" aria-current="true" class="scheda-anno flex min-h-11 items-center justify-center px-3.5 text-base font-bold whitespace-nowrap text-ink no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink flex-1 lg:flex-none aria-[current=true]:bg-ink aria-[current=true]:text-bg">1° anno</a><a href="#anno-2" class="scheda-anno flex min-h-11 items-center justify-center px-3.5 text-base font-bold whitespace-nowrap text-ink no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink flex-1 lg:flex-none aria-[current=true]:bg-ink aria-[current=true]:text-bg">2° anno</a></nav></div>
   <div id="settimane"><div role="group" aria-label="Settimana" class="hidden gap-0.5 bg-panel p-0.5 lg:[.js_&]:flex"><button type="button" data-scegli-settimana="2026-11-30" aria-pressed="true" class="flex min-h-11 items-center justify-center px-3.5 text-base font-bold whitespace-nowrap text-ink no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink aria-pressed:bg-ink aria-pressed:text-bg">30 novembre – 4 dicembre</button><button type="button" data-scegli-settimana="2026-12-07" aria-pressed="false" class="flex min-h-11 items-center justify-center px-3.5 text-base font-bold whitespace-nowrap text-ink no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink aria-pressed:bg-ink aria-pressed:text-bg">7–11 dicembre</button></div></div>
-  <div id="fascia" class="max-lg:w-full lg:ml-auto"></div>
+  <div id="fascia" class="max-lg:w-full lg:ml-auto"><div class="grid gap-2">
+<div id="curriculum" data-filtro="curriculum" hidden class="flex items-center justify-between gap-3">
+  <label for="scelta-curriculum" class="text-base">Curriculum</label>
+  <select id="scelta-curriculum" data-scegli-filtro="curriculum" class="min-h-11 min-w-0 flex-1 bg-panel px-3 text-base font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink lg:max-w-[20rem] lg:flex-none">
+    <option value="">Tutti</option><option value="Azienda e professioni">Azienda e professioni</option><option value="Finanza e mercati">Finanza e mercati</option>
+  </select>
+</div>
+</div></div>
 </div>
 <div id="agenda" class="mt-6"><section id="anno-1" class="anno scroll-mt-4" aria-labelledby="t-anno-1">
   <h2 id="t-anno-1" class="m-0 mt-12 mb-6 font-titolo text-[1.75rem] leading-none tracking-tight uppercase [.js_&]:sr-only">1° anno</h2>
@@ -90,13 +97,6 @@
     <p class="m-0 text-[0.9375rem] text-ink-2">AULA MASTER  3° PIANO - 3° Piano Lato Corpo Aule · Giuseppe Massimo Paradiso</p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T10:50:00.000Z">11:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T12:30:00.000Z">13:30</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Macroeconomia avanzata</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ANALOGICA 2 - 3° PIANO Lato Corpo Aule · Francesco Prota</p>
-  </div>
-</li>
   </ol>
   <p class="nessuna m-0 border-t border-filetto py-3 text-ink-2" hidden>Nessuna lezione</p>
 </section>
@@ -117,11 +117,18 @@
     <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Savino Santovito</p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T13:50:00.000Z">14:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T17:30:00.000Z">18:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Diritto della responsabilita’ civile</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Maria Elena Quadrato</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Maria Elena Quadrato<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
+  </div>
+</li>
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
+  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T14:10:00.000Z">15:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T16:40:00.000Z">17:40</time></span></p>
+  <div class="grid content-start gap-0.5">
+    <p class="m-0 leading-snug font-bold">Servizi pubblici e concorrenza</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MASTER  3° PIANO - 3° Piano Lato Corpo Aule · Emanuele Cocchiara<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
   </ol>
@@ -137,18 +144,11 @@
     <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Giovanni Luchena</p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T07:30:00.000Z">8:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T09:10:00.000Z">10:10</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Metodi per l&#39;analisi economico-finanziaria</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MASTER  3° PIANO - 3° Piano Lato Corpo Aule · Nicola Novielli</p>
-  </div>
-</li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T09:10:00.000Z">10:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T10:50:00.000Z">11:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold"><s>Marketing internazionale</s></p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Raffaele Campo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Raffaele Campo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
 <p class="m-0 flex flex-wrap gap-x-3 text-[0.9375rem] text-ink-2"><span class="font-bold text-ink">Annullata</span></p>
   </div>
 </li>
@@ -159,18 +159,18 @@
     <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Savino Santovito</p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T13:20:00.000Z">14:20</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T15:00:00.000Z">16:00</time></span></p>
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
+  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T14:10:00.000Z">15:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T16:40:00.000Z">17:40</time></span></p>
   <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Macroeconomia avanzata</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 5 - 2° Piano - Lato Corpo Aule · Francesco Prota</p>
+    <p class="m-0 leading-snug font-bold">Servizi pubblici e concorrenza</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 17 - 3° Piano Lato Corpo Aule · Emanuele Cocchiara<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T14:30:00.000Z">15:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T17:20:00.000Z">18:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Diritto della responsabilita’ civile</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ROMANELLI - 6° Piano Lato Corpo Dipartimentale · Maria Elena Quadrato</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ROMANELLI - 6° Piano Lato Corpo Dipartimentale · Maria Elena Quadrato<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
   </ol>
@@ -179,19 +179,12 @@
 <section class="giorno min-w-0" data-giorno="2026-12-04">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Venerdì 4</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T09:10:00.000Z">10:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T10:50:00.000Z">11:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold"><s>Marketing internazionale</s></p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Raffaele Campo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Raffaele Campo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
 <p class="m-0 flex flex-wrap gap-x-3 text-[0.9375rem] text-ink-2"><span class="font-bold text-ink">Annullata</span></p>
-  </div>
-</li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T10:00:00.000Z">11:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T11:40:00.000Z">12:40</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Metodi per l&#39;analisi economico-finanziaria</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 10 - 2° Piano Lato Corpo Aule · Nicola Novielli</p>
   </div>
 </li>
   </ol>
@@ -227,11 +220,18 @@
     <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Savino Santovito</p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T13:50:00.000Z">14:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T17:30:00.000Z">18:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Diritto della responsabilita’ civile</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Maria Elena Quadrato</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Maria Elena Quadrato<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
+  </div>
+</li>
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
+  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T14:10:00.000Z">15:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T16:40:00.000Z">17:40</time></span></p>
+  <div class="grid content-start gap-0.5">
+    <p class="m-0 leading-snug font-bold">Servizi pubblici e concorrenza</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MASTER  3° PIANO - 3° Piano Lato Corpo Aule · Emanuele Cocchiara<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
   </ol>
@@ -247,18 +247,11 @@
     <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Giovanni Luchena</p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T07:30:00.000Z">8:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T09:10:00.000Z">10:10</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Metodi per l&#39;analisi economico-finanziaria</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MASTER  3° PIANO - 3° Piano Lato Corpo Aule · Nicola Novielli</p>
-  </div>
-</li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T09:10:00.000Z">10:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T10:50:00.000Z">11:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Marketing internazionale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Raffaele Campo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Raffaele Campo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
 <li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
@@ -268,12 +261,11 @@
     <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Savino Santovito</p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T13:20:00.000Z">14:20</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T15:00:00.000Z">16:00</time></span></p>
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
+  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T14:10:00.000Z">15:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T16:40:00.000Z">17:40</time></span></p>
   <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold"><s>Macroeconomia avanzata</s></p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 5 - 2° Piano - Lato Corpo Aule · Francesco Prota</p>
-<p class="m-0 flex flex-wrap gap-x-3 text-[0.9375rem] text-ink-2"><span class="font-bold text-ink">Annullata</span></p>
+    <p class="m-0 leading-snug font-bold">Servizi pubblici e concorrenza</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 17 - 3° Piano Lato Corpo Aule · Emanuele Cocchiara<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
   </ol>
@@ -282,18 +274,11 @@
 <section class="giorno min-w-0" data-giorno="2026-12-11">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Venerdì 11</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T09:10:00.000Z">10:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T10:50:00.000Z">11:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Marketing internazionale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Raffaele Campo</p>
-  </div>
-</li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T10:00:00.000Z">11:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T11:40:00.000Z">12:40</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Metodi per l&#39;analisi economico-finanziaria</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 10 - 2° Piano Lato Corpo Aule · Nicola Novielli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Raffaele Campo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
   </ol>
@@ -311,26 +296,26 @@
 <section class="giorno min-w-0" data-giorno="2026-11-30">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Lunedì 30</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T10:50:00.000Z">11:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T13:20:00.000Z">14:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold"><s>Econometria finanziaria</s></p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ROMANELLI - 6° Piano Lato Corpo Dipartimentale · Laura Serlenga</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ROMANELLI - 6° Piano Lato Corpo Dipartimentale · Laura Serlenga<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
 <p class="m-0 flex flex-wrap gap-x-3 text-[0.9375rem] text-ink-2"><span class="font-bold text-ink">Annullata</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T10:50:00.000Z">11:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T13:20:00.000Z">14:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Econometria finanziaria</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ANALOGICA 2 - 3° PIANO Lato Corpo Aule · Laura Serlenga</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ANALOGICA 2 - 3° PIANO Lato Corpo Aule · Laura Serlenga<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T15:00:00.000Z">16:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T16:40:00.000Z">17:40</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Concorrenza e aiuti di stato</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ROMANELLI - 6° Piano Lato Corpo Dipartimentale · Giovanni Luchena</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ROMANELLI - 6° Piano Lato Corpo Dipartimentale · Giovanni Luchena<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
   </ol>
@@ -339,32 +324,39 @@
 <section class="giorno min-w-0" data-giorno="2026-12-01">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Martedì 1</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T07:30:00.000Z">8:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T09:10:00.000Z">10:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Concorrenza e aiuti di stato</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ROMANELLI - 6° Piano Lato Corpo Dipartimentale · Giovanni Luchena</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ROMANELLI - 6° Piano Lato Corpo Dipartimentale · Giovanni Luchena<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T10:00:00.000Z">11:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T11:40:00.000Z">12:40</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Analisi strategica e business plan</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE 6° PIANO - 6° Piano Lato Corpo Dipartimentale · Francesco Grimaldi</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE 6° PIANO - 6° Piano Lato Corpo Dipartimentale · Francesco Grimaldi<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
+  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T10:50:00.000Z">11:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T12:30:00.000Z">13:30</time></span></p>
+  <div class="grid content-start gap-0.5">
+    <p class="m-0 leading-snug font-bold">Macroeconomia avanzata</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ANALOGICA 2 - 3° PIANO Lato Corpo Aule · Francesco Prota<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
+  </div>
+</li>
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T12:30:00.000Z">13:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T15:00:00.000Z">16:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Valutazione economica degli investimenti</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Elisabetta Venezia</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Elisabetta Venezia<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T15:00:00.000Z">16:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T16:40:00.000Z">17:40</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Economia dei contratti e della regolamentazione</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Annalisa Vinella</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Annalisa Vinella<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
   </ol>
@@ -373,53 +365,46 @@
 <section class="giorno min-w-0" data-giorno="2026-12-02">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Mercoledì 2</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T07:30:00.000Z">8:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T09:10:00.000Z">10:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Valutazione economica degli investimenti</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Elisabetta Venezia</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Elisabetta Venezia<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T09:10:00.000Z">10:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T11:40:00.000Z">12:40</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Economia dei contratti e della regolamentazione</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Annalisa Vinella</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Annalisa Vinella<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T10:00:00.000Z">11:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T11:40:00.000Z">12:40</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Econometria finanziaria</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ETTA CHIURI - 2° PIANO  Lato corpo Dipartimentale · Laura Serlenga</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ETTA CHIURI - 2° PIANO  Lato corpo Dipartimentale · Laura Serlenga<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T11:40:00.000Z">12:40</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T14:10:00.000Z">15:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Analisi strategica e business plan</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 6 - 2° Piano Lato Corpo Aule · Francesco Grimaldi</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 6 - 2° Piano Lato Corpo Aule · Francesco Grimaldi<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T11:40:00.000Z">12:40</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T13:20:00.000Z">14:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Modelli matematici per la finanza</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MASTER  3° PIANO - 3° Piano Lato Corpo Aule · Giovanni Villani</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MASTER  3° PIANO - 3° Piano Lato Corpo Aule · Giovanni Villani<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T14:10:00.000Z">15:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T16:40:00.000Z">17:40</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Servizi pubblici e concorrenza</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MASTER  3° PIANO - 3° Piano Lato Corpo Aule · Emanuele Cocchiara</p>
-  </div>
-</li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T15:00:00.000Z">16:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T18:00:00.000Z">19:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Economia dei contratti e della regolamentazione</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 5 - 2° Piano - Lato Corpo Aule · Annalisa Vinella</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 5 - 2° Piano - Lato Corpo Aule · Annalisa Vinella<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
   </ol>
@@ -428,18 +413,25 @@
 <section class="giorno min-w-0" data-giorno="2026-12-03">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Giovedì 3</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
+  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T07:30:00.000Z">8:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T09:10:00.000Z">10:10</time></span></p>
+  <div class="grid content-start gap-0.5">
+    <p class="m-0 leading-snug font-bold">Metodi per l&#39;analisi economico-finanziaria</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MASTER  3° PIANO - 3° Piano Lato Corpo Aule · Nicola Novielli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
+  </div>
+</li>
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T10:00:00.000Z">11:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T12:30:00.000Z">13:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Modelli matematici per la finanza</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">LABORATORIO 3° PIANO - 3° Piano Lato Corpo Aule · Giovanni Villani</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">LABORATORIO 3° PIANO - 3° Piano Lato Corpo Aule · Giovanni Villani<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T14:10:00.000Z">15:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T16:40:00.000Z">17:40</time></span></p>
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
+  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T13:20:00.000Z">14:20</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T15:00:00.000Z">16:00</time></span></p>
   <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Servizi pubblici e concorrenza</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 17 - 3° Piano Lato Corpo Aule · Emanuele Cocchiara</p>
+    <p class="m-0 leading-snug font-bold">Macroeconomia avanzata</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 5 - 2° Piano - Lato Corpo Aule · Francesco Prota<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
   </div>
 </li>
   </ol>
@@ -448,6 +440,13 @@
 <section class="giorno min-w-0" data-giorno="2026-12-04">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Venerdì 4</h4>
   <ol class="m-0 list-none p-0">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
+  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T10:00:00.000Z">11:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T11:40:00.000Z">12:40</time></span></p>
+  <div class="grid content-start gap-0.5">
+    <p class="m-0 leading-snug font-bold">Metodi per l&#39;analisi economico-finanziaria</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 10 - 2° Piano Lato Corpo Aule · Nicola Novielli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
+  </div>
+</li>
 <li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T12:30:00.000Z">13:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T15:00:00.000Z">16:00</time></span></p>
   <div class="grid content-start gap-0.5">
@@ -474,46 +473,39 @@
 <section class="giorno min-w-0" data-giorno="2026-12-09">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Mercoledì 9</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T07:30:00.000Z">8:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T09:10:00.000Z">10:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Valutazione economica degli investimenti</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Elisabetta Venezia</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Elisabetta Venezia<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T09:10:00.000Z">10:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T11:40:00.000Z">12:40</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Economia dei contratti e della regolamentazione</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Annalisa Vinella</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 11 - 2° Piano Lato Corpo Aule · Annalisa Vinella<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T10:00:00.000Z">11:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T11:40:00.000Z">12:40</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Econometria finanziaria</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ETTA CHIURI - 2° PIANO  Lato corpo Dipartimentale · Laura Serlenga</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA ETTA CHIURI - 2° PIANO  Lato corpo Dipartimentale · Laura Serlenga<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Azienda e professioni">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T11:40:00.000Z">12:40</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T14:10:00.000Z">15:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Analisi strategica e business plan</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 6 - 2° Piano Lato Corpo Aule · Francesco Grimaldi</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 6 - 2° Piano Lato Corpo Aule · Francesco Grimaldi<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Azienda e professioni</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T11:40:00.000Z">12:40</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T13:20:00.000Z">14:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Modelli matematici per la finanza</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MASTER  3° PIANO - 3° Piano Lato Corpo Aule · Giovanni Villani</p>
-  </div>
-</li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T14:10:00.000Z">15:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T16:40:00.000Z">17:40</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Servizi pubblici e concorrenza</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MASTER  3° PIANO - 3° Piano Lato Corpo Aule · Emanuele Cocchiara</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MASTER  3° PIANO - 3° Piano Lato Corpo Aule · Giovanni Villani<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
   </div>
 </li>
   </ol>
@@ -522,18 +514,26 @@
 <section class="giorno min-w-0" data-giorno="2026-12-10">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Giovedì 10</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
+  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T07:30:00.000Z">8:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T09:10:00.000Z">10:10</time></span></p>
+  <div class="grid content-start gap-0.5">
+    <p class="m-0 leading-snug font-bold">Metodi per l&#39;analisi economico-finanziaria</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MASTER  3° PIANO - 3° Piano Lato Corpo Aule · Nicola Novielli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
+  </div>
+</li>
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T10:00:00.000Z">11:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T12:30:00.000Z">13:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Modelli matematici per la finanza</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">LABORATORIO 3° PIANO - 3° Piano Lato Corpo Aule · Giovanni Villani</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">LABORATORIO 3° PIANO - 3° Piano Lato Corpo Aule · Giovanni Villani<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T14:10:00.000Z">15:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T16:40:00.000Z">17:40</time></span></p>
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
+  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T13:20:00.000Z">14:20</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T15:00:00.000Z">16:00</time></span></p>
   <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Servizi pubblici e concorrenza</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 17 - 3° Piano Lato Corpo Aule · Emanuele Cocchiara</p>
+    <p class="m-0 leading-snug font-bold"><s>Macroeconomia avanzata</s></p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 5 - 2° Piano - Lato Corpo Aule · Francesco Prota<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
+<p class="m-0 flex flex-wrap gap-x-3 text-[0.9375rem] text-ink-2"><span class="font-bold text-ink">Annullata</span></p>
   </div>
 </li>
   </ol>
@@ -542,6 +542,13 @@
 <section class="giorno min-w-0" data-giorno="2026-12-11">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Venerdì 11</h4>
   <ol class="m-0 list-none p-0">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Finanza e mercati">
+  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T10:00:00.000Z">11:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T11:40:00.000Z">12:40</time></span></p>
+  <div class="grid content-start gap-0.5">
+    <p class="m-0 leading-snug font-bold">Metodi per l&#39;analisi economico-finanziaria</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 10 - 2° Piano Lato Corpo Aule · Nicola Novielli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Finanza e mercati</span></p>
+  </div>
+</li>
 <li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T12:30:00.000Z">13:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T15:00:00.000Z">16:00</time></span></p>
   <div class="grid content-start gap-0.5">
@@ -587,14 +594,16 @@
     </ul>
   </div>
 </div></footer>
-<script type="application/json" id="dati-corso">{"corsoIds":["686c93164537d2002dc56c3d"],"impronta":"1o6wn9t"}</script>
+<script type="application/json" id="dati-corso">{"corsoIds":["686c93164537d2002dc56c3d"],"impronta":"c1pq4c"}</script>
 <script src="js/config.js"></script>
 <script src="js/core.js"></script>
 <script src="js/settimane.js"></script>
 <script src="js/righe.js"></script>
 <script>
   (function () {
-    var stato = { anno: '', giorno: '', canale: '' };
+    var stato = { anno: '', giorno: '', filtri: {} };
+    // canale, curriculum e gruppo scelti, per corso: in un altro corso le fasce e i nomi sono altri
+    var MEMORIA = 'sciamn-filtri:' + location.pathname.split('/').pop();
     function tutti(sel, dentro) { return Array.prototype.slice.call((dentro || document).querySelectorAll(sel)); }
     function oggi() { return typeof OrariSettimane === 'undefined' ? '' : OrariSettimane.giornoRoma(new Date()); }
     function annoAperto() { return document.getElementById(stato.anno) || tutti('section.anno')[0]; }
@@ -631,13 +640,22 @@
       var sett = document.querySelector('section.anno:not([hidden]) section.settimana[data-lunedi="' + lunedi + '"]');
       scegliGiorno(sett && sett.querySelector('section.giorno[data-giorno="' + o + '"]') ? o : lunedi);
     }
-    function scegliCanale(c) {
-      stato.canale = c;
-      premi('[data-scegli-canale]', c, 'data-scegli-canale');
-      if (c) document.body.setAttribute('data-canale-scelto', c); else document.body.removeAttribute('data-canale-scelto');
-      // la scelta è una fascia di cognome: resta ogni lezione il cui canale la comprende (A–K per chi sceglie E–K)
-      tutti('li[data-canale]').forEach(function (li) { li.hidden = !!c && !OrariSettimane.canaleComprende(li.getAttribute('data-canale'), c); });
-      // un giorno svuotato dal canale dice «Nessuna lezione», e nella striscia il suo numero si spegne
+    // Una lezione passa se per ogni filtro scelto è di tutti (senza l'attributo) o è sua: il canale per fascia
+    // di cognome (A–K comprende E–K, OrariSettimane.canaleComprende), curriculum e gruppo per nome.
+    function passa(li) {
+      return Object.keys(stato.filtri).every(function (k) {
+        var scelto = stato.filtri[k];
+        var suo = li.getAttribute('data-' + k);
+        if (!scelto || !suo) return true;
+        return k === 'canale' ? OrariSettimane.canaleComprende(suo, scelto) : suo.split('|').indexOf(scelto) >= 0;
+      });
+    }
+    function filtra() {
+      tutti('li.lezione').forEach(function (li) { li.hidden = !passa(li); });
+      Object.keys(stato.filtri).forEach(function (k) {
+        if (stato.filtri[k]) document.body.setAttribute('data-' + k + '-scelto', stato.filtri[k]); else document.body.removeAttribute('data-' + k + '-scelto');
+      });
+      // un giorno svuotato dai filtri dice «Nessuna lezione», e nella striscia il suo numero si spegne
       tutti('section.giorno').forEach(function (d) {
         var vuoto = !d.querySelector('li:not([hidden])');
         d.querySelector('.nessuna').hidden = !vuoto;
@@ -645,12 +663,37 @@
           if (vuoto) b.setAttribute('data-vuoto', 'true'); else b.removeAttribute('data-vuoto');
         });
       });
-      try { localStorage.setItem('sciamn-canale', c); } catch (e) { /* senza storage resta la scelta di questa visita */ }
+      try { localStorage.setItem(MEMORIA, JSON.stringify(stato.filtri)); } catch (e) { /* senza storage resta la scelta di questa visita */ }
     }
-    function canaleIniziale() {
-      var salvato = '';
-      try { salvato = localStorage.getItem('sciamn-canale') || ''; } catch (e) { salvato = ''; }
-      return tutti('[data-scegli-canale]').some(function (b) { return b.getAttribute('data-scegli-canale') === salvato; }) ? salvato : '';
+    function valoriDi(k) {
+      return tutti('[data-scegli-filtro="' + k + '"][data-valore], select[data-scegli-filtro="' + k + '"] option').map(function (b) {
+        return b.tagName === 'OPTION' ? b.value : b.getAttribute('data-valore');
+      });
+    }
+    function mostraScelta(k, v) {
+      premi('[data-scegli-filtro="' + k + '"][data-valore]', v, 'data-valore');
+      tutti('select[data-scegli-filtro="' + k + '"]').forEach(function (s) { s.value = v; });
+    }
+    function scegliFiltro(k, v) {
+      stato.filtri[k] = v;
+      mostraScelta(k, v);
+      filtra();
+    }
+    // Dopo l'apertura o un aggiornamento dal vivo: si tengono le scelte che il corso offre ancora.
+    function preparaFiltri() {
+      var c = {};
+      tutti('[data-filtro]').forEach(function (d) {
+        var k = d.getAttribute('data-filtro');
+        d.hidden = false;
+        c[k] = valoriDi(k).indexOf(stato.filtri[k]) >= 0 ? stato.filtri[k] : '';
+        mostraScelta(k, c[k]);
+      });
+      Object.keys(stato.filtri).forEach(function (k) { if (!(k in c)) document.body.removeAttribute('data-' + k + '-scelto'); });
+      stato.filtri = c;
+      filtra();
+    }
+    function filtriSalvati() {
+      try { return JSON.parse(localStorage.getItem(MEMORIA) || '{}') || {}; } catch (e) { return {}; }
     }
     function segnaAdesso() {
       var o = oggi();
@@ -667,14 +710,13 @@
     // Stato → pagina, dopo l'apertura e dopo ogni sostituzione dal vivo.
     function applica() {
       mostraAnno(stato.anno);
-      var fascia = document.getElementById('canale');
-      if (fascia) { fascia.hidden = false; scegliCanale(stato.canale); } else document.body.removeAttribute('data-canale-scelto');
+      preparaFiltri();
       scegliGiorno(stato.giorno);
       segnaAdesso();
     }
 
     document.addEventListener('click', function (e) {
-      var t = e.target.closest ? e.target.closest('.scheda-anno, [data-scegli-giorno], [data-scegli-settimana], [data-scegli-canale]') : null;
+      var t = e.target.closest ? e.target.closest('.scheda-anno, [data-scegli-giorno], [data-scegli-settimana], button[data-scegli-filtro]') : null;
       if (!t) return;
       if (t.classList.contains('scheda-anno')) {
         e.preventDefault();
@@ -683,7 +725,11 @@
         scegliGiorno(stato.giorno);
       } else if (t.hasAttribute('data-scegli-giorno')) scegliGiorno(t.getAttribute('data-scegli-giorno'));
       else if (t.hasAttribute('data-scegli-settimana')) scegliSettimana(t.getAttribute('data-scegli-settimana'));
-      else scegliCanale(t.getAttribute('data-scegli-canale'));
+      else scegliFiltro(t.getAttribute('data-scegli-filtro'), t.getAttribute('data-valore'));
+    });
+    document.addEventListener('change', function (e) {
+      var s = e.target;
+      if (s.matches && s.matches('select[data-scegli-filtro]')) scegliFiltro(s.getAttribute('data-scegli-filtro'), s.value);
     });
 
     // ---- aggiornamento dal vivo ----
@@ -711,7 +757,7 @@
       document.getElementById('settimane').innerHTML = a.settimane;
       document.getElementById('fascia').innerHTML = a.fascia;
       document.getElementById('periodo').textContent = a.periodo;
-      applica(); // l'anno, il giorno e il canale guardati restano, se ci sono ancora
+      applica(); // l'anno, il giorno e i filtri scelti restano, se ci sono ancora
     }
     function aggiornaDalVivo() {
       var dati;
@@ -729,7 +775,7 @@
 
     stato.anno = location.hash.slice(1);
     stato.giorno = oggi();
-    stato.canale = canaleIniziale();
+    stato.filtri = filtriSalvati();
     applica();
     if (location.hash && document.getElementById(stato.anno)) document.getElementById(stato.anno).scrollIntoView({ block: 'start' });
     setInterval(segnaAdesso, 60000);

@@ -142,6 +142,27 @@ function canaleComprende(canale, fascia) {
   return canale.charAt(0) <= fascia.charAt(0) && fascia.charAt(2) <= canale.charAt(2);
 }
 
+const distinti = (lista) => Array.from(new Set(lista)).sort((a, b) => a.localeCompare(b, 'it'));
+
+/** Le partizioni che non sono un canale né «Nessun partizionamento» (che vale come lezione di tutti): sedi,
+ *  ripartizioni, classi («Ripartizione A», «Classe A - TARANTO»). Non si sovrappongono: si sceglie per nome (#81). */
+function gruppiDi(ev) {
+  return (ev.partizioni || []).filter((p) => p && !eCanale(p) && !/^nessun partizionamento$/i.test(String(p).trim()));
+}
+
+function gruppi(eventi) {
+  return distinti(eventi.flatMap(gruppiDi));
+}
+
+/** Gli indirizzi (curricula) di una lezione; vuoto = piano comune, di tutti (core.indirizziDa, #80). */
+function curriculaDi(ev) {
+  return ev.indirizzi || [];
+}
+
+function curricula(eventi) {
+  return distinti(eventi.flatMap(curriculaDi));
+}
+
 /** Lezioni normalizzate (core.normalizePublicResponse) → per anno di corso, per settimana, per giorno:
  *  [{ anno, settimane: [{ lunedi, giorni: [{ giorno, lezioni }] }] }]. Anno null = 0 (lezioni senza
  *  anno, per esempio i corsi a scelta), in fondo. Le settimane senza lezioni restano, con giorni vuoti. */
@@ -169,5 +190,5 @@ function giorniDellaSettimana(eventi, lunedi) {
   }));
 }
 
-return { giornoRoma, oraRoma, piuGiorni, primoLunedi, intervallo, etichettaGiorno, giornoBreve, numeroGiorno, dataLunga, annoAccademico, dalAl, dalAlBreve, canaleDi, canali, fasceCognome, canaleComprende, raggruppa };
+return { giornoRoma, oraRoma, piuGiorni, primoLunedi, intervallo, etichettaGiorno, giornoBreve, numeroGiorno, dataLunga, annoAccademico, dalAl, dalAlBreve, canaleDi, canali, fasceCognome, canaleComprende, gruppiDi, gruppi, curriculaDi, curricula, raggruppa };
 });

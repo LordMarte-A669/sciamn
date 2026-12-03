@@ -38,14 +38,21 @@
   </ol></nav>
   <h1 class="m-0 mt-2 font-titolo text-2xl leading-[1.05] tracking-tight text-balance uppercase lg:text-[2rem]">Lettere</h1>
   <p class="mt-1.5 mb-0 max-w-[40rem] text-base text-ink-2">Orario delle lezioni di Lettere, laurea triennale dell'Università di Bari (UniBA), <span id="periodo">dal 30 novembre all'11 dicembre 2026</span>, giorno per giorno con ora, aula e docente.</p>
-  <p class="mt-1 mb-0 text-[0.9375rem] text-ink-2">Dal calendario pubblico UniBA, <span id="aggiornato">aggiornato il 1 dicembre 2026 alle 23:57</span>.</p>
+  <p class="mt-1 mb-0 text-[0.9375rem] text-ink-2">Dal calendario pubblico UniBA, <span id="aggiornato">aggiornato il 3 dicembre 2026 alle 5:07</span>.</p>
 
 
 </header>
 <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 lg:mt-7">
   <div id="schede" class="max-lg:w-full"><nav aria-label="Anni di corso" class="flex gap-0.5 bg-panel p-0.5"><a href="#anno-1" aria-current="true" class="scheda-anno flex min-h-11 items-center justify-center px-3.5 text-base font-bold whitespace-nowrap text-ink no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink flex-1 lg:flex-none aria-[current=true]:bg-ink aria-[current=true]:text-bg">1° anno</a><a href="#anno-2" class="scheda-anno flex min-h-11 items-center justify-center px-3.5 text-base font-bold whitespace-nowrap text-ink no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink flex-1 lg:flex-none aria-[current=true]:bg-ink aria-[current=true]:text-bg">2° anno</a><a href="#anno-3" class="scheda-anno flex min-h-11 items-center justify-center px-3.5 text-base font-bold whitespace-nowrap text-ink no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink flex-1 lg:flex-none aria-[current=true]:bg-ink aria-[current=true]:text-bg">3° anno</a></nav></div>
   <div id="settimane"><div role="group" aria-label="Settimana" class="hidden gap-0.5 bg-panel p-0.5 lg:[.js_&]:flex"><button type="button" data-scegli-settimana="2026-11-30" aria-pressed="true" class="flex min-h-11 items-center justify-center px-3.5 text-base font-bold whitespace-nowrap text-ink no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink aria-pressed:bg-ink aria-pressed:text-bg">30 novembre – 4 dicembre</button><button type="button" data-scegli-settimana="2026-12-07" aria-pressed="false" class="flex min-h-11 items-center justify-center px-3.5 text-base font-bold whitespace-nowrap text-ink no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink aria-pressed:bg-ink aria-pressed:text-bg">7–11 dicembre</button></div></div>
-  <div id="fascia" class="max-lg:w-full lg:ml-auto"></div>
+  <div id="fascia" class="max-lg:w-full lg:ml-auto"><div class="grid gap-2">
+<div id="curriculum" data-filtro="curriculum" hidden class="flex items-center justify-between gap-3">
+  <label for="scelta-curriculum" class="text-base">Curriculum</label>
+  <select id="scelta-curriculum" data-scegli-filtro="curriculum" class="min-h-11 min-w-0 flex-1 bg-panel px-3 text-base font-bold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink lg:max-w-[20rem] lg:flex-none">
+    <option value="">Tutti</option><option value="Lettere classiche">Lettere classiche</option><option value="Lettere moderne">Lettere moderne</option>
+  </select>
+</div>
+</div></div>
 </div>
 <div id="agenda" class="mt-6"><section id="anno-1" class="anno scroll-mt-4" aria-labelledby="t-anno-1">
   <h2 id="t-anno-1" class="m-0 mt-12 mb-6 font-titolo text-[1.75rem] leading-none tracking-tight uppercase [.js_&]:sr-only">1° anno</h2>
@@ -56,53 +63,53 @@
 <section class="giorno min-w-0" data-giorno="2026-11-30">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Lunedì 30</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura francese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Silvia Lorusso</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Silvia Lorusso<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Elisa Fortunato</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Elisa Fortunato<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T13:00:00.000Z">14:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e letteratura greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Olimpia Imperio</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Olimpia Imperio<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e traduzione inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Angelo Monaco</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Angelo Monaco<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T15:30:00.000Z">16:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Bibliografia e biblioteconomia</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Antonella Trombone</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Antonella Trombone<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T18:00:00.000Z">19:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 1 di lingua inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T13:50:00.000Z">14:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T17:10:00.000Z">18:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 1 di lingua francese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Teresa Manuela Lussone</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Teresa Manuela Lussone<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -111,74 +118,74 @@
 <section class="giorno min-w-0" data-giorno="2026-12-01">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Martedì 1</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA C · Stefano Bronzini</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA C · Stefano Bronzini<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura tedesca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Carmela Lorella Ausilia Bosco</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Carmela Lorella Ausilia Bosco<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e traduzione inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Laura Chiara Spinelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Laura Chiara Spinelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e traduzione spagnola</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T13:00:00.000Z">14:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Bibliografia e biblioteconomia</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Antonella Trombone</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Antonella Trombone<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T13:00:00.000Z">14:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e letteratura greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Olimpia Imperio</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Olimpia Imperio<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T16:20:00.000Z">17:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 1 di lingua francese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VII · Teresa Manuela Lussone</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VII · Teresa Manuela Lussone<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T14:40:00.000Z">15:40</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e traduzione inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA CAROFIGLIO - PIANO TERRA E PRIMO · Angelo Monaco</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA CAROFIGLIO - PIANO TERRA E PRIMO · Angelo Monaco<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T13:50:00.000Z">14:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T15:30:00.000Z">16:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura spagnola</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">Aula H · Luca Cerullo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">Aula H · Luca Cerullo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T14:40:00.000Z">15:40</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T16:20:00.000Z">17:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e traduzione francese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Silvia Lorusso</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Silvia Lorusso<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -187,67 +194,67 @@
 <section class="giorno min-w-0" data-giorno="2026-12-02">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Mercoledì 2</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Bibliografia e biblioteconomia</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Antonella Trombone</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Antonella Trombone<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA C · Stefano Bronzini</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA C · Stefano Bronzini<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Elisa Fortunato</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Elisa Fortunato<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e traduzione francese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Silvia Lorusso</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Silvia Lorusso<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura tedesca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Carmela Lorella Ausilia Bosco</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Carmela Lorella Ausilia Bosco<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T14:40:00.000Z">15:40</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e traduzione spagnola</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T16:20:00.000Z">17:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 1 di lingua francese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VII · Teresa Manuela Lussone</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VII · Teresa Manuela Lussone<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T18:00:00.000Z">19:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 1 di lingua inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T14:40:00.000Z">15:40</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T17:10:00.000Z">18:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Geografia</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Rosalina Grumo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Rosalina Grumo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -256,32 +263,32 @@
 <section class="giorno min-w-0" data-giorno="2026-12-03">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Giovedì 3</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura spagnola</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Luca Cerullo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Luca Cerullo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura francese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Silvia Lorusso</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Silvia Lorusso<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T13:00:00.000Z">14:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Geografia</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Rosalina Grumo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Rosalina Grumo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T13:50:00.000Z">14:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T18:00:00.000Z">19:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 1 di lingua inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">Aula Virtuale · Laura Chiara Spinelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">Aula Virtuale · Laura Chiara Spinelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -290,46 +297,46 @@
 <section class="giorno min-w-0" data-giorno="2026-12-04">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Venerdì 4</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Geografia</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Rosalina Grumo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Rosalina Grumo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T08:00:00.000Z">9:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale base di lingua greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE · Pietro Totaro</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE · Pietro Totaro<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura spagnola</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">Aula H · Luca Cerullo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">Aula H · Luca Cerullo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T18:00:00.000Z">19:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 1 di lingua inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T13:50:00.000Z">14:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T16:20:00.000Z">17:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio di scrittura giornalistica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Anna Drago</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Anna Drago<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T13:50:00.000Z">14:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T16:20:00.000Z">17:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 1 di lingua spagnola</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -351,60 +358,60 @@
 <section class="giorno min-w-0" data-giorno="2026-12-09">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Mercoledì 9</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Bibliografia e biblioteconomia</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Antonella Trombone</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Antonella Trombone<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA C · Stefano Bronzini</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA C · Stefano Bronzini<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Elisa Fortunato</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Elisa Fortunato<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e traduzione francese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Silvia Lorusso</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Silvia Lorusso<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura tedesca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Carmela Lorella Ausilia Bosco</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Carmela Lorella Ausilia Bosco<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e traduzione spagnola</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T18:00:00.000Z">19:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 1 di lingua inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T14:40:00.000Z">15:40</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T17:10:00.000Z">18:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Geografia</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Rosalina Grumo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Rosalina Grumo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -413,32 +420,25 @@
 <section class="giorno min-w-0" data-giorno="2026-12-10">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Giovedì 10</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura spagnola</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Luca Cerullo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Luca Cerullo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T11:20:00.000Z">12:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e traduzione spagnola</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA D</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA D<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T13:00:00.000Z">14:00</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Geografia</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Rosalina Grumo</p>
-  </div>
-</li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T13:50:00.000Z">14:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T18:00:00.000Z">19:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 1 di lingua inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">Aula Virtuale · Laura Chiara Spinelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">Aula Virtuale · Laura Chiara Spinelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -447,39 +447,39 @@
 <section class="giorno min-w-0" data-giorno="2026-12-11">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Venerdì 11</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Geografia</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Rosalina Grumo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Rosalina Grumo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T08:00:00.000Z">9:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale base di lingua greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE · Pietro Totaro</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE · Pietro Totaro<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T18:00:00.000Z">19:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 1 di lingua inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T13:50:00.000Z">14:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T16:20:00.000Z">17:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio di scrittura giornalistica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Anna Drago</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Anna Drago<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T13:50:00.000Z">14:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T16:20:00.000Z">17:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 1 di lingua spagnola</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -497,46 +497,46 @@
 <section class="giorno min-w-0" data-giorno="2026-11-30">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Lunedì 30</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della filosofia antica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Michele Trizio</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Michele Trizio<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Temi e forme della tradizione classica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE · Immacolata Eramo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE · Immacolata Eramo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T13:00:00.000Z">14:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Filologia classica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Rosa Otranto</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Rosa Otranto<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e letteratura latina - lingua e letteratura latina/1</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Graziana Brescia</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Graziana Brescia<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e letteratura latina - lingua e letteratura latina/2</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA SABBADINI - PIANO TERRA E PRIMO · Irma Ciccarelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA SABBADINI - PIANO TERRA E PRIMO · Irma Ciccarelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T18:00:00.000Z">19:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 2 di lingua inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -545,53 +545,53 @@
 <section class="giorno min-w-0" data-giorno="2026-12-01">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Martedì 1</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia del cristianesimo antico</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Immacolata Aulisa</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Immacolata Aulisa<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della filosofia antica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Michele Trizio</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Michele Trizio<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia e grammatica dell&#39;italiano</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Giuseppe Zarra</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Giuseppe Zarra<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Temi e forme della tradizione classica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">Aula F · Immacolata Eramo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">Aula F · Immacolata Eramo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Filologia classica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Rosa Otranto</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Rosa Otranto<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia dell&#39;arte moderna</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Isabella Di Liddo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Isabella Di Liddo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T14:40:00.000Z">15:40</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T16:20:00.000Z">17:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e letteratura latina - lingua e letteratura latina/2</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA SABBADINI - PIANO TERRA E PRIMO · Irma Ciccarelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA SABBADINI - PIANO TERRA E PRIMO · Irma Ciccarelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
   </ol>
@@ -600,39 +600,39 @@
 <section class="giorno min-w-0" data-giorno="2026-12-02">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Mercoledì 2</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della filosofia antica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Michele Trizio</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Michele Trizio<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia romana</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Francesco Mongelli, Elisabetta Todisco</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Francesco Mongelli, Elisabetta Todisco<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Filologia classica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Rosa Otranto</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Rosa Otranto<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T18:00:00.000Z">19:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 2 di lingua inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T15:30:00.000Z">16:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T17:10:00.000Z">18:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia e grammatica dell&#39;italiano</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Giuseppe Zarra</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Giuseppe Zarra<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -641,53 +641,53 @@
 <section class="giorno min-w-0" data-giorno="2026-12-03">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Giovedì 3</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia del cristianesimo antico</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Immacolata Aulisa</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Immacolata Aulisa<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia romana</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Francesco Mongelli, Elisabetta Todisco</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Francesco Mongelli, Elisabetta Todisco<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura italiana 2</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Angela Drago</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Angela Drago<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia dell&#39;arte moderna</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Isabella Di Liddo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Isabella Di Liddo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia dell&#39;arte medievale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Rosanna Bianco</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Rosanna Bianco<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T14:40:00.000Z">15:40</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T17:10:00.000Z">18:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia e grammatica dell&#39;italiano</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Giuseppe Zarra</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Giuseppe Zarra<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T15:30:00.000Z">16:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T17:10:00.000Z">18:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura italiana 2</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Angela Drago</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Angela Drago<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -696,46 +696,46 @@
 <section class="giorno min-w-0" data-giorno="2026-12-04">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Venerdì 4</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia e grammatica dell&#39;italiano</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Giuseppe Zarra</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Giuseppe Zarra<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia romana</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Francesco Mongelli, Elisabetta Todisco</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Francesco Mongelli, Elisabetta Todisco<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura italiana 2</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Angela Drago</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Angela Drago<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e letteratura latina - lingua e letteratura latina/1</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Graziana Brescia</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Graziana Brescia<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia dell&#39;arte medievale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Rosanna Bianco</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Rosanna Bianco<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T18:00:00.000Z">19:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 2 di lingua inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -757,39 +757,39 @@
 <section class="giorno min-w-0" data-giorno="2026-12-09">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Mercoledì 9</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della filosofia antica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Michele Trizio</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Michele Trizio<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia romana</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Francesco Mongelli, Elisabetta Todisco</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Francesco Mongelli, Elisabetta Todisco<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Filologia classica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Rosa Otranto</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Rosa Otranto<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T18:00:00.000Z">19:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 2 di lingua inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T15:30:00.000Z">16:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T17:10:00.000Z">18:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia e grammatica dell&#39;italiano</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Giuseppe Zarra</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Giuseppe Zarra<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -798,46 +798,18 @@
 <section class="giorno min-w-0" data-giorno="2026-12-10">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Giovedì 10</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T10:30:00.000Z">11:30</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Storia romana</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Francesco Mongelli, Elisabetta Todisco</p>
-  </div>
-</li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T12:10:00.000Z">13:10</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Letteratura italiana 2</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Angela Drago</p>
-  </div>
-</li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia dell&#39;arte moderna</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Isabella Di Liddo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Isabella Di Liddo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T13:50:00.000Z">14:50</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Storia dell&#39;arte medievale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Rosanna Bianco</p>
-  </div>
-</li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T14:40:00.000Z">15:40</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T17:10:00.000Z">18:10</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Storia e grammatica dell&#39;italiano</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Giuseppe Zarra</p>
-  </div>
-</li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T15:30:00.000Z">16:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T17:10:00.000Z">18:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura italiana 2</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Angela Drago</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Angela Drago<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -846,39 +818,39 @@
 <section class="giorno min-w-0" data-giorno="2026-12-11">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Venerdì 11</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia e grammatica dell&#39;italiano</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Giuseppe Zarra</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Giuseppe Zarra<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia romana</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Francesco Mongelli, Elisabetta Todisco</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Francesco Mongelli, Elisabetta Todisco<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura italiana 2</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Angela Drago</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Angela Drago<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia dell&#39;arte medievale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Rosanna Bianco</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Rosanna Bianco<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T18:00:00.000Z">19:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Laboratorio triennale 2 di lingua inglese</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Laura Chiara Spinelli<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -896,74 +868,74 @@
 <section class="giorno min-w-0" data-giorno="2026-11-30">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Lunedì 30</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Pedagogia generale e sociale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Gabriella Calvano</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Gabriella Calvano<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Fondamenti di letteratura angloamericana</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Cristina Consiglio</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Cristina Consiglio<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura cristiana antica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE · Immacolata Aulisa</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE · Immacolata Aulisa<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della filologia e della tradizione classica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA D · Pasquale Massimo Pinto</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA D · Pasquale Massimo Pinto<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della filosofia</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Paolo Ponzio</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Paolo Ponzio<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T13:00:00.000Z">14:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Sociologia dei processi culturali e comunicativi</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA C · Anna Fausta Scardigno</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA C · Anna Fausta Scardigno<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia delle religioni</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA III · Laura Carnevale</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA III · Laura Carnevale<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T14:40:00.000Z">15:40</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della tradizione classica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Pasquale Massimo Pinto</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Pasquale Massimo Pinto<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T15:30:00.000Z">16:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T17:10:00.000Z">18:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Paleografia latina</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Paolo Fioretti</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Paolo Fioretti<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-11-30T16:20:00.000Z">17:20</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-11-30T18:00:00.000Z">19:00</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della tradizione dei testi letterari italiani</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Davide Canfora</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Davide Canfora<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -972,74 +944,74 @@
 <section class="giorno min-w-0" data-giorno="2026-12-01">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Martedì 1</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T07:10:00.000Z">8:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T08:50:00.000Z">9:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Pedagogia generale e sociale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Gabriella Calvano</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Gabriella Calvano<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia contemporanea</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Carlo Spagnolo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Carlo Spagnolo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della filosofia</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Paolo Ponzio</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Paolo Ponzio<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Fondamenti di letteratura angloamericana</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Cristina Consiglio</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Cristina Consiglio<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura cristiana antica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">Aula E · Immacolata Aulisa</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">Aula E · Immacolata Aulisa<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della filologia e della tradizione classica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE · Pasquale Massimo Pinto</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE · Pasquale Massimo Pinto<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Archeologia e storia dell&#39; arte greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Carmela Roscino</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Carmela Roscino<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia delle religioni</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Laura Carnevale</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Laura Carnevale<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T15:30:00.000Z">16:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Sociologia dei processi culturali e comunicativi</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA C · Anna Fausta Scardigno</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA C · Anna Fausta Scardigno<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-01T14:40:00.000Z">15:40</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-01T16:20:00.000Z">17:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della tradizione classica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Pasquale Massimo Pinto</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Pasquale Massimo Pinto<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
   </ol>
@@ -1048,46 +1020,46 @@
 <section class="giorno min-w-0" data-giorno="2026-12-02">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Mercoledì 2</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e traduzione greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Pietro Totaro</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Pietro Totaro<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia contemporanea</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Carlo Spagnolo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Carlo Spagnolo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della filosofia</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Paolo Ponzio</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Paolo Ponzio<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Linguistica generale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Patrizia Sorianello</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Patrizia Sorianello<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Antropologia culturale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE · Gino Satta</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE · Gino Satta<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-02T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-02T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Archeologia e storia dell&#39; arte greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Carmela Roscino</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Carmela Roscino<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -1096,60 +1068,53 @@
 <section class="giorno min-w-0" data-giorno="2026-12-03">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Giovedì 3</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Antropologia culturale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">Aula L · Gino Satta</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">Aula L · Gino Satta<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Progettazione e valutazione didattica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">Aula E · Serafina Manuela Pastore</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">Aula E · Serafina Manuela Pastore<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T10:30:00.000Z">11:30</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Storia contemporanea</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA C · Carlo Spagnolo</p>
-  </div>
-</li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Linguistica generale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Patrizia Sorianello</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Patrizia Sorianello<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e traduzione greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VII · Pietro Totaro</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VII · Pietro Totaro<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T15:30:00.000Z">16:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Drammaturgia greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Paola Ingrosso</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Paola Ingrosso<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T13:50:00.000Z">14:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T14:40:00.000Z">15:40</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Archeologia e storia dell&#39; arte greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Carmela Roscino</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Carmela Roscino<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-03T13:50:00.000Z">14:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-03T15:30:00.000Z">16:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura europea delle origini</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Riccardo Viel</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Riccardo Viel<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
   </ol>
@@ -1158,39 +1123,39 @@
 <section class="giorno min-w-0" data-giorno="2026-12-04">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Venerdì 4</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T08:00:00.000Z">9:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura europea delle origini</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Riccardo Viel</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Riccardo Viel<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Paleografia latina</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Paolo Fioretti</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Paolo Fioretti<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Progettazione e valutazione didattica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Serafina Manuela Pastore</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Serafina Manuela Pastore<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T15:30:00.000Z">16:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Drammaturgia greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Paola Ingrosso</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Paola Ingrosso<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-04T14:40:00.000Z">15:40</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-04T16:20:00.000Z">17:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della tradizione dei testi letterari italiani</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA D · Davide Canfora</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA D · Davide Canfora<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -1212,39 +1177,39 @@
 <section class="giorno min-w-0" data-giorno="2026-12-09">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Mercoledì 9</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e traduzione greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Pietro Totaro</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VI · Pietro Totaro<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia contemporanea</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Carlo Spagnolo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Carlo Spagnolo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della filosofia</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Paolo Ponzio</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA I · Paolo Ponzio<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Antropologia culturale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE · Gino Satta</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA MULTIMEDIALE · Gino Satta<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-09T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-09T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Archeologia e storia dell&#39; arte greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Carmela Roscino</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA II · Carmela Roscino<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -1253,60 +1218,46 @@
 <section class="giorno min-w-0" data-giorno="2026-12-10">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Giovedì 10</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Antropologia culturale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">Aula L · Gino Satta</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">Aula L · Gino Satta<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Progettazione e valutazione didattica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">Aula E · Serafina Manuela Pastore</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">Aula E · Serafina Manuela Pastore<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T08:50:00.000Z">9:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia contemporanea</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">Aula F · Carlo Spagnolo</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">Aula F · Carlo Spagnolo<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T12:10:00.000Z">13:10</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Linguistica generale</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA A · Patrizia Sorianello</p>
-  </div>
-</li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Lingua e traduzione greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VII · Pietro Totaro</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA VII · Pietro Totaro<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T14:40:00.000Z">15:40</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Drammaturgia greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Paola Ingrosso</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Paola Ingrosso<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
-  <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T13:50:00.000Z">14:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T15:30:00.000Z">16:30</time></span></p>
-  <div class="grid content-start gap-0.5">
-    <p class="m-0 leading-snug font-bold">Archeologia e storia dell&#39; arte greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA IV · Carmela Roscino</p>
-  </div>
-</li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-10T13:50:00.000Z">14:50</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-10T15:30:00.000Z">16:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura europea delle origini</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Riccardo Viel</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Riccardo Viel<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
   </ol>
@@ -1315,39 +1266,39 @@
 <section class="giorno min-w-0" data-giorno="2026-12-11">
   <h4 class="m-0 pb-2 text-lg leading-tight font-extrabold">Venerdì 11</h4>
   <ol class="m-0 list-none p-0">
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T08:00:00.000Z">9:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T10:30:00.000Z">11:30</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Letteratura europea delle origini</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Riccardo Viel</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Riccardo Viel<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche|Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T10:30:00.000Z">11:30</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T12:10:00.000Z">13:10</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Paleografia latina</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Paolo Fioretti</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA B · Paolo Fioretti<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche, Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T12:10:00.000Z">13:10</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T13:50:00.000Z">14:50</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Progettazione e valutazione didattica</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Serafina Manuela Pastore</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA 18 · Serafina Manuela Pastore<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T13:00:00.000Z">14:00</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T14:40:00.000Z">15:40</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Drammaturgia greca</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Paola Ingrosso</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA V · Paola Ingrosso<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere classiche</span></p>
   </div>
 </li>
-<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1">
+<li class="lezione grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-filetto py-3 lg:grid-cols-1 lg:gap-1" data-curriculum="Lettere moderne|Lettere classiche">
   <p class="ora m-0 leading-tight font-extrabold tabular-nums"><time datetime="2026-12-11T14:40:00.000Z">15:40</time><span class="block font-normal text-ink-2 lg:inline"><span class="max-lg:hidden">–</span><time datetime="2026-12-11T16:20:00.000Z">17:20</time></span></p>
   <div class="grid content-start gap-0.5">
     <p class="m-0 leading-snug font-bold">Storia della tradizione dei testi letterari italiani</p>
-    <p class="m-0 text-[0.9375rem] text-ink-2">AULA D · Davide Canfora</p>
+    <p class="m-0 text-[0.9375rem] text-ink-2">AULA D · Davide Canfora<span class="tag-curriculum"> · <span class="sr-only">curriculum </span>Lettere moderne, Lettere classiche</span></p>
   </div>
 </li>
   </ol>
@@ -1388,14 +1339,16 @@
     </ul>
   </div>
 </div></footer>
-<script type="application/json" id="dati-corso">{"corsoIds":["685cc1167fac23001ee4aebe","62f118549634ca0026d2e1c6"],"impronta":"zyshvg"}</script>
+<script type="application/json" id="dati-corso">{"corsoIds":["685cc1167fac23001ee4aebe","62f118549634ca0026d2e1c6"],"impronta":"1xr4lzl"}</script>
 <script src="js/config.js"></script>
 <script src="js/core.js"></script>
 <script src="js/settimane.js"></script>
 <script src="js/righe.js"></script>
 <script>
   (function () {
-    var stato = { anno: '', giorno: '', canale: '' };
+    var stato = { anno: '', giorno: '', filtri: {} };
+    // canale, curriculum e gruppo scelti, per corso: in un altro corso le fasce e i nomi sono altri
+    var MEMORIA = 'sciamn-filtri:' + location.pathname.split('/').pop();
     function tutti(sel, dentro) { return Array.prototype.slice.call((dentro || document).querySelectorAll(sel)); }
     function oggi() { return typeof OrariSettimane === 'undefined' ? '' : OrariSettimane.giornoRoma(new Date()); }
     function annoAperto() { return document.getElementById(stato.anno) || tutti('section.anno')[0]; }
@@ -1432,13 +1385,22 @@
       var sett = document.querySelector('section.anno:not([hidden]) section.settimana[data-lunedi="' + lunedi + '"]');
       scegliGiorno(sett && sett.querySelector('section.giorno[data-giorno="' + o + '"]') ? o : lunedi);
     }
-    function scegliCanale(c) {
-      stato.canale = c;
-      premi('[data-scegli-canale]', c, 'data-scegli-canale');
-      if (c) document.body.setAttribute('data-canale-scelto', c); else document.body.removeAttribute('data-canale-scelto');
-      // la scelta è una fascia di cognome: resta ogni lezione il cui canale la comprende (A–K per chi sceglie E–K)
-      tutti('li[data-canale]').forEach(function (li) { li.hidden = !!c && !OrariSettimane.canaleComprende(li.getAttribute('data-canale'), c); });
-      // un giorno svuotato dal canale dice «Nessuna lezione», e nella striscia il suo numero si spegne
+    // Una lezione passa se per ogni filtro scelto è di tutti (senza l'attributo) o è sua: il canale per fascia
+    // di cognome (A–K comprende E–K, OrariSettimane.canaleComprende), curriculum e gruppo per nome.
+    function passa(li) {
+      return Object.keys(stato.filtri).every(function (k) {
+        var scelto = stato.filtri[k];
+        var suo = li.getAttribute('data-' + k);
+        if (!scelto || !suo) return true;
+        return k === 'canale' ? OrariSettimane.canaleComprende(suo, scelto) : suo.split('|').indexOf(scelto) >= 0;
+      });
+    }
+    function filtra() {
+      tutti('li.lezione').forEach(function (li) { li.hidden = !passa(li); });
+      Object.keys(stato.filtri).forEach(function (k) {
+        if (stato.filtri[k]) document.body.setAttribute('data-' + k + '-scelto', stato.filtri[k]); else document.body.removeAttribute('data-' + k + '-scelto');
+      });
+      // un giorno svuotato dai filtri dice «Nessuna lezione», e nella striscia il suo numero si spegne
       tutti('section.giorno').forEach(function (d) {
         var vuoto = !d.querySelector('li:not([hidden])');
         d.querySelector('.nessuna').hidden = !vuoto;
@@ -1446,12 +1408,37 @@
           if (vuoto) b.setAttribute('data-vuoto', 'true'); else b.removeAttribute('data-vuoto');
         });
       });
-      try { localStorage.setItem('sciamn-canale', c); } catch (e) { /* senza storage resta la scelta di questa visita */ }
+      try { localStorage.setItem(MEMORIA, JSON.stringify(stato.filtri)); } catch (e) { /* senza storage resta la scelta di questa visita */ }
     }
-    function canaleIniziale() {
-      var salvato = '';
-      try { salvato = localStorage.getItem('sciamn-canale') || ''; } catch (e) { salvato = ''; }
-      return tutti('[data-scegli-canale]').some(function (b) { return b.getAttribute('data-scegli-canale') === salvato; }) ? salvato : '';
+    function valoriDi(k) {
+      return tutti('[data-scegli-filtro="' + k + '"][data-valore], select[data-scegli-filtro="' + k + '"] option').map(function (b) {
+        return b.tagName === 'OPTION' ? b.value : b.getAttribute('data-valore');
+      });
+    }
+    function mostraScelta(k, v) {
+      premi('[data-scegli-filtro="' + k + '"][data-valore]', v, 'data-valore');
+      tutti('select[data-scegli-filtro="' + k + '"]').forEach(function (s) { s.value = v; });
+    }
+    function scegliFiltro(k, v) {
+      stato.filtri[k] = v;
+      mostraScelta(k, v);
+      filtra();
+    }
+    // Dopo l'apertura o un aggiornamento dal vivo: si tengono le scelte che il corso offre ancora.
+    function preparaFiltri() {
+      var c = {};
+      tutti('[data-filtro]').forEach(function (d) {
+        var k = d.getAttribute('data-filtro');
+        d.hidden = false;
+        c[k] = valoriDi(k).indexOf(stato.filtri[k]) >= 0 ? stato.filtri[k] : '';
+        mostraScelta(k, c[k]);
+      });
+      Object.keys(stato.filtri).forEach(function (k) { if (!(k in c)) document.body.removeAttribute('data-' + k + '-scelto'); });
+      stato.filtri = c;
+      filtra();
+    }
+    function filtriSalvati() {
+      try { return JSON.parse(localStorage.getItem(MEMORIA) || '{}') || {}; } catch (e) { return {}; }
     }
     function segnaAdesso() {
       var o = oggi();
@@ -1468,14 +1455,13 @@
     // Stato → pagina, dopo l'apertura e dopo ogni sostituzione dal vivo.
     function applica() {
       mostraAnno(stato.anno);
-      var fascia = document.getElementById('canale');
-      if (fascia) { fascia.hidden = false; scegliCanale(stato.canale); } else document.body.removeAttribute('data-canale-scelto');
+      preparaFiltri();
       scegliGiorno(stato.giorno);
       segnaAdesso();
     }
 
     document.addEventListener('click', function (e) {
-      var t = e.target.closest ? e.target.closest('.scheda-anno, [data-scegli-giorno], [data-scegli-settimana], [data-scegli-canale]') : null;
+      var t = e.target.closest ? e.target.closest('.scheda-anno, [data-scegli-giorno], [data-scegli-settimana], button[data-scegli-filtro]') : null;
       if (!t) return;
       if (t.classList.contains('scheda-anno')) {
         e.preventDefault();
@@ -1484,7 +1470,11 @@
         scegliGiorno(stato.giorno);
       } else if (t.hasAttribute('data-scegli-giorno')) scegliGiorno(t.getAttribute('data-scegli-giorno'));
       else if (t.hasAttribute('data-scegli-settimana')) scegliSettimana(t.getAttribute('data-scegli-settimana'));
-      else scegliCanale(t.getAttribute('data-scegli-canale'));
+      else scegliFiltro(t.getAttribute('data-scegli-filtro'), t.getAttribute('data-valore'));
+    });
+    document.addEventListener('change', function (e) {
+      var s = e.target;
+      if (s.matches && s.matches('select[data-scegli-filtro]')) scegliFiltro(s.getAttribute('data-scegli-filtro'), s.value);
     });
 
     // ---- aggiornamento dal vivo ----
@@ -1512,7 +1502,7 @@
       document.getElementById('settimane').innerHTML = a.settimane;
       document.getElementById('fascia').innerHTML = a.fascia;
       document.getElementById('periodo').textContent = a.periodo;
-      applica(); // l'anno, il giorno e il canale guardati restano, se ci sono ancora
+      applica(); // l'anno, il giorno e i filtri scelti restano, se ci sono ancora
     }
     function aggiornaDalVivo() {
       var dati;
@@ -1530,7 +1520,7 @@
 
     stato.anno = location.hash.slice(1);
     stato.giorno = oggi();
-    stato.canale = canaleIniziale();
+    stato.filtri = filtriSalvati();
     applica();
     if (location.hash && document.getElementById(stato.anno)) document.getElementById(stato.anno).scrollIntoView({ block: 'start' });
     setInterval(segnaAdesso, 60000);
