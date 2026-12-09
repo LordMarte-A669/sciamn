@@ -549,17 +549,6 @@
     return Array.from(set).sort((a, b) => a.localeCompare(b, 'it'));
   }
 
-  // Quali suggerimenti mostrare sotto un campo (UI.campo, opt.suggerimenti): al massimo 4 voci che contengono il testo
-  // scritto, prima quelle che cominciano così. Se il testo è già una voce (il valore di partenza, o uno appena
-  // scelto), le alternative: le altre voci, nell'ordine dato.
-  function filtraSuggerimenti(voci, testo) {
-    const t = String(testo || '').trim().toLowerCase();
-    const cerca = voci.some((v) => v.toLowerCase() === t) ? '' : t;
-    const altre = voci.filter((v) => v.toLowerCase() !== t && v.toLowerCase().includes(cerca));
-    const inizio = (v) => v.toLowerCase().startsWith(cerca);
-    return altre.filter(inizio).concat(altre.filter((v) => !inizio(v))).slice(0, 4);
-  }
-
   /* ---------- raggruppamento e stato ---------- */
 
   function groupByDay(events) {
@@ -754,31 +743,40 @@
   const nomeCorso = (nome) => String(nome || '').replace(/ \+ laboratorio$/i, '');
 
   // Tutto quello che si sa di un corso dalle settimane in cache: orari ricorrenti, docenti, aule.
-  function courseInfo(events, codice, now) {
-    const evs = events.filter((e) => e.codice === codice).sort((a, b) => a.inizio.localeCompare(b.inizio));
-    if (!evs.length) return null;
+  // Gli orari ricorrenti di un corso (giorno, ore, tipo), lunedì prima, poi per ora; ognuno con le sue aule e la prima
+  // volta che non è ancora finito a `t` (toccando la riga si va a quel giorno: Corsi, Mario 05/12)
+  function orariDi(evs, t) {
     const slots = new Map();
     for (const e of evs) {
       if (e.annullato) continue;
       const d = new Date(e.inizio);
       const k = d.getDay() + '|' + fmtTime(e.inizio) + '|' + fmtTime(e.fine) + '|' + e.tipo;
-      if (!slots.has(k)) slots.set(k, { giorno: d.getDay(), inizio: fmtTime(e.inizio), fine: fmtTime(e.fine), tipo: e.tipo, aule: new Set(), volte: 0 });
+      if (!slots.has(k)) slots.set(k, { giorno: d.getDay(), inizio: fmtTime(e.inizio), fine: fmtTime(e.fine), tipo: e.tipo, aule: new Set(), volte: 0, prossima: null });
       const s = slots.get(k);
       s.volte++;
       e.aule.forEach((a) => s.aule.add(a));
+      if (!s.prossima && new Date(e.fine).getTime() > t) s.prossima = e;
     }
+    return Array.from(slots.values())
+      .map((s) => Object.assign(s, { aule: Array.from(s.aule) }))
+      .sort((a, b) => ((a.giorno + 6) % 7) - ((b.giorno + 6) % 7) || a.inizio.localeCompare(b.inizio));
+  }
+
+  function courseInfo(events, codice, now) {
+    const evs = events.filter((e) => e.codice === codice).sort((a, b) => a.inizio.localeCompare(b.inizio));
+    if (!evs.length) return null;
     const t = (now || new Date()).getTime();
     return {
       codice,
       nome: nomeCorso(evs[0].nome),
       anno: evs[0].anno,
-      docenti: uniq(evs.flatMap((e) => e.docenti)),
+      // i docenti dell'orario; quelli scritti da te in «Modifica questa lezione» (e non già nell'orario) a parte, così la
+      // scheda del corso li segna invece di mescolarli (Mario, 05/12)
+      docenti: uniq(evs.filter((e) => !e.docenteTuo).flatMap((e) => e.docenti)),
+      docentiTuoi: uniq(evs.filter((e) => e.docenteTuo).flatMap((e) => e.docenti)).filter((d) => !evs.some((e) => !e.docenteTuo && e.docenti.includes(d))),
       aule: uniq(evs.flatMap((e) => e.aule)),
       tipi: uniq(evs.map((e) => e.tipo)),
-      // lunedì prima, poi per ora
-      orari: Array.from(slots.values())
-        .map((s) => Object.assign(s, { aule: Array.from(s.aule) }))
-        .sort((a, b) => ((a.giorno + 6) % 7) - ((b.giorno + 6) % 7) || a.inizio.localeCompare(b.inizio)),
+      orari: orariDi(evs, t),
       prossima: evs.find((e) => !e.annullato && new Date(e.fine).getTime() > t) || null,
       lezioni: evs.length
     };
@@ -956,13 +954,18 @@
     return 0;
   }
 
+  // Un URL di bundle o APK delle nostre release: config › aggiornamenti.prefissiBundle (dominio e, per ora, GitHub).
+  function daRelease(u) {
+    return typeof u === 'string' && CONFIG.aggiornamenti.prefissiBundle.some((p) => u.indexOf(p) === 0);
+  }
+
   // Cosa fare col manifest dell'ultima release. current = { bundle, native }: versione del www
   // in uso e dell'APK installata. 'needApk' = il www nuovo chiede plugin nativi che questa APK
   // non ha: applicarlo romperebbe l'app, serve reinstallare.
   function decideUpdate(manifest, current) {
     const m = manifest || {};
     const valido = parseVersion(m.version) && parseVersion(m.nativeMin) &&
-      typeof m.url === 'string' && m.url.indexOf(CONFIG.aggiornamenti.prefissoBundle) === 0 &&
+      daRelease(m.url) &&
       typeof m.checksum === 'string' && m.checksum && typeof m.sessionKey === 'string' && m.sessionKey;
     if (!valido) return 'invalid';
     if (!(compareVersions(m.version, current.bundle) > 0)) return 'none';
@@ -974,7 +977,7 @@
   // l'utente installa, quindi niente URL arbitrari anche se la firma del manifest non lo copre.
   function apkDaManifest(m) {
     const u = m && m.apk;
-    return typeof u === 'string' && u.indexOf(CONFIG.aggiornamenti.prefissoBundle) === 0 && /\.apk$/.test(u) ? u : null;
+    return daRelease(u) && /\.apk$/.test(u) ? u : null;
   }
 
   // Voci del changelog più nuove dell'ultima vista: tutte, non solo l'ultima, così chi salta
@@ -986,10 +989,14 @@
 
   // Tasto indietro di Android: cosa chiudere, dal livello più interno. stato = { overlay, view }.
   // Le frecce tra i giorni non si annullano: sfogliano, non navigano (come nelle app Android).
+  // Le tab della barra (Mappe, Viaggi = 'treni', Corsi) tornano a Lezioni prima di uscire, come nelle app Android con
+  // la barra in basso: dimenticarne una manda l'app in background da quella tab. Opzioni non compare qui perché è il
+  // pannello sopra la vista (overlay): si chiude e resta la tab di sotto, che a sua volta torna a Lezioni.
+  const TORNANO_A_OGGI = ['week', 'corsi', 'scegli', 'mappe', 'treni'];
   function backAction(stato) {
     if (stato.overlay) return 'overlay';
     if (stato.view === 'corso') return 'corsi';
-    if (stato.view === 'week' || stato.view === 'corsi' || stato.view === 'scegli' || stato.view === 'mappe') return 'oggi';
+    if (TORNANO_A_OGGI.includes(stato.view)) return 'oggi';
     return 'background';
   }
 
@@ -1118,7 +1125,7 @@
   return {
     CONFIG, CATALOGO, TIPI,
     dayKey, parseDayKey, addDays, startOfWeek, fmtTime,
-    chiaveCorso, calendario, calendariValidi, filtraSuggerimenti, etichettaCalendario, cercaCorsi, siglaCorso, MAX_RISULTATI, risultatiScelta, tipiCorsi, DIPARTIMENTI, dipartimentiCorsi, paginaCorso, anniPerCalendari, endpoint,
+    chiaveCorso, calendario, calendariValidi, etichettaCalendario, cercaCorsi, siglaCorso, MAX_RISULTATI, risultatiScelta, tipiCorsi, DIPARTIMENTI, dipartimentiCorsi, paginaCorso, anniPerCalendari, endpoint,
     buildRequestBody, corpoRichiesta, intervalloSettimana, TETTO_PUBBLICA, urlPubblico, urlAula, dimezza, auleDaChiedere, eventiDelCalendario, daRicontrollare, conSospese, prettyName, titleCase, cleanPartizione, indirizziDa, normalizeEvent, normalizePublicEvent, normalizeResponse, normalizePublicResponse, mergeEvents, dndWindows,
     rangeContains, partitionMatches, passes, applyFilters, listSubjects, listIndirizzi,
     groupByDay, nowState, minutesUntil, diffSchedules, toICS, foldLine,

@@ -36,21 +36,27 @@
     corsoStorico: 'uniba:7749',
     // Aggiornamenti OTA del www (docs/release.md). Il repo è pubblico e contiene solo bundle
     // firmati: l'URL fisso qui sotto è una difesa in più, la garanzia vera è la firma.
+    // Solo indirizzi sciamn.mountrose.it (docs/decisioni.md › «Indirizzi solo su sciamn.mountrose.it»): /scarica/ è
+    // un redirect 302 di Cloudflare verso le Releases, così cambiare dove stanno i file non chiede una release.
+    // Il manifest si legge con CapacitorHttp (update.js), che segue i redirect e non ha il CORS.
     aggiornamenti: {
-      // releases/latest: lo leggono tutte le APK fino alla 1.3.x, e continua a ricevere ogni manifest
-      manifest: 'https://github.com/LordMarte-A669/sciamn/releases/latest/download/manifest.json',
+      // = releases/latest: lo leggono tutte le APK fino alla 1.3.x, e continua a ricevere ogni manifest
+      manifest: 'https://sciamn.mountrose.it/scarica/ultima/manifest.json',
       // release fissa `ota` (guida 5.5 e 5.11): la leggono le APK da `otaDa` in poi, con ripiego su latest finché
       // lì il manifest non c'è; una release nativa ci arriva solo quando Play è al 100% (docs/release.md)
-      manifestOta: 'https://github.com/LordMarte-A669/sciamn/releases/download/ota/manifest.json',
+      manifestOta: 'https://sciamn.mountrose.it/scarica/ota/manifest.json',
       otaDa: '1.4.0',
-      prefissoBundle: 'https://github.com/LordMarte-A669/sciamn/releases/download/',
+      // Da dove possono venire bundle e APK citati nel manifest. Il manifest è uno per tutte le app installate e le
+      // vecchie accettano solo GitHub: `scripts/release/manifest.js` scrive ancora gli URL di GitHub, finché le
+      // versioni senza il primo prefisso non spariscono dal conteggio degli attivi.
+      prefissiBundle: ['https://sciamn.mountrose.it/scarica/', 'https://github.com/LordMarte-A669/sciamn/releases/download/'],
       // ultima APK pubblicata (la stessa della pagina di download)
-      apk: 'https://github.com/LordMarte-A669/sciamn/releases/latest/download/sciamn.apk'
+      apk: 'https://sciamn.mountrose.it/scarica/apk'
     },
     // segnalazioni dall'app (docs/feedback.md): URL pubblico del Worker, nessun segreto.
     // Vuoto = funzione nascosta (prima del deploy).
     feedback: {
-      url: 'https://uniplanner-api.mariomonterisi.workers.dev/v1/feedback'
+      url: 'https://sciamn.mountrose.it/api/v1/feedback'
     },
     // informativa privacy pubblica, pubblicata con la pagina di download
     privacy: 'https://sciamn.mountrose.it/privacy.html'
