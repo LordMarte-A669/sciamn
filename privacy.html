@@ -100,7 +100,7 @@
   <div>
     <h1>Informativa privacy di Sciamn</h1>
     <!-- la data: si cambiano insieme datetime e testo, prima di ogni release che tratta dati in più -->
-    <p class="agg">Aggiornata il <time datetime="2026-11-26">26 novembre 2026</time></p>
+    <p class="agg">Aggiornata il <time datetime="2026-12-09">9 dicembre 2026</time></p>
     <p class="meta">App non ufficiale, non collegata all'Università di Bari né al Politecnico di Bari.</p>
   </div>
 </header>
@@ -135,21 +135,24 @@
   <p>Mario Monterisi, che ha fatto l'app da solo, come privato. Contatto: <a href="mailto:mariomonterisi.dev@gmail.com">mariomonterisi.dev@gmail.com</a>.</p>
 
   <h2 id="telefono">Cosa resta sul tuo telefono</h2>
-  <p>Corsi scelti, filtri, iniziale del cognome, colori, note sui corsi, promemoria, orari già scaricati, stazione di casa, treni scelti, l'ultimo elenco degli scioperi e impostazioni sono salvati solo nella memoria dell'app sul telefono. Non li ricevo e non li vede nessun altro. Se disinstalli l'app spariscono.</p>
+  <p>Corsi scelti, filtri, iniziale del cognome, colori, note sui corsi, le modifiche che fai alle lezioni (aula, docente, ora, lezione annullata, recupero in un altro giorno, lezione online col suo link, che l'app ricorda per quell'insegnamento), promemoria, il calendario scelto per la copia delle lezioni (col nome dell'account a cui appartiene), orari già scaricati, stazione di casa, treni scelti, l'ultimo elenco degli scioperi e impostazioni sono salvati solo nella memoria dell'app sul telefono. Non li ricevo e non li vede nessun altro, salvo quello che copi tu nel calendario (più sotto). Se disinstalli l'app spariscono.</p>
   <p>Per il conteggio anonimo (più sotto) il telefono tiene anche il giorno in cui hai installato l'app, il giorno dell'ultimo conteggio partito e, fino al conteggio successivo, il giorno in cui l'app ti ha proposto un treno, hai aperto il dettaglio di un treno o la giornata mostrava un treno scelto da te. Anche questi restano sul telefono: al server arriva solo la fascia d'anzianità, non le date.</p>
 
   <h2 id="terzi">A chi si collega l'app, senza passare da me</h2>
+  <p>Aggiornamenti, dati dei treni, piante e mappa si scaricano dall'indirizzo dell'app, sciamn.mountrose.it, che rimanda subito il telefono a GitHub, dove stanno i file. Quell'indirizzo lo gestisce Cloudflare per mio conto: Cloudflare e poi GitHub vedono l'indirizzo IP del telefono, come per qualunque download. Io quei dati non li ricevo.</p>
   <ul class="carta righe">
     <li><strong>Orari delle lezioni</strong>: il telefono li chiede direttamente al sistema pubblico degli orari dell'ateneo (Cineca, "University Planner"). Come per qualunque sito, quel servizio vede l'indirizzo IP del telefono.</li>
     <li><strong>Pagine orario del sito</strong>: anche le pagine orario del sito, se le apri, chiedono l'orario a Cineca dal tuo browser. Come per qualunque sito, quel servizio vede l'indirizzo IP del tuo dispositivo.</li>
-    <li><strong>Aggiornamenti dell'app</strong>: il telefono controlla e scarica gli aggiornamenti da GitHub, che vede l'indirizzo IP come per qualunque download.</li>
-    <li><strong>Orari dei treni</strong>: a ogni apertura il telefono controlla e, se serve, scarica da GitHub gli orari programmati dei treni, le stazioni e le sedi; GitHub vede l'indirizzo IP come per qualunque download.</li>
+    <li><strong>Aggiornamenti dell'app</strong>: a ogni apertura il telefono controlla se c'è un aggiornamento e, se c'è, lo scarica dall'indirizzo dell'app.</li>
+    <li><strong>Orari dei treni e piante</strong>: a ogni apertura il telefono controlla e, se serve, scarica dall'indirizzo dell'app gli orari programmati dei treni, le stazioni, le sedi e l'elenco delle piante dei piani; la pianta di un edificio la scarica quando la apri.</li>
     <li><strong>Ritardi di Ferrotramviaria e Ferrovie Appulo Lucane</strong>: ad app aperta, nelle ore del treno che la giornata ti mostra, il telefono chiede il tempo reale direttamente ai loro siti, che vedono l'indirizzo IP e la stazione chiesta.</li>
     <li><strong>Ritardi di Trenitalia</strong>: allo stesso modo, per i treni Trenitalia il telefono chiede l'andamento del treno direttamente a ViaggiaTreno, che vede l'indirizzo IP, il numero del treno e la sua stazione di partenza.</li>
-    <li><strong>Mappa di Bari</strong>: quando apri la mappa, il telefono scarica da GitHub le tessere e i dati degli edifici (repo pubblico <em>mappa-sedi-universitarie</em>, su GitHub Pages); GitHub vede l'indirizzo IP come per qualunque download.</li>
+    <li><strong>Avvisi sulla linea di RFI</strong>: ad app aperta, mentre la giornata di oggi ti mostra dei treni, al massimo ogni 3 minuti il telefono legge l'elenco pubblico degli avvisi sulla circolazione in Puglia di RFI (Rete Ferroviaria Italiana). L'elenco è lo stesso per tutti: RFI vede l'indirizzo IP, non la tua stazione né il tuo treno. Se tocchi un avviso si apre la sua pagina sul sito di RFI.</li>
+    <li><strong>Mappa di Bari</strong>: quando apri la mappa, il telefono scarica dall'indirizzo dell'app le tessere e i dati degli edifici (i file stanno nel repo pubblico <em>mappa-sedi-universitarie</em>, su GitHub Pages).</li>
     <li><strong>Scioperi</strong>: una volta al giorno il telefono legge l'elenco pubblico degli scioperi del Ministero delle infrastrutture e dei trasporti, che vede l'indirizzo IP.</li>
   </ul>
-  <p>Promemoria, silenzioso a lezione e copia nel calendario funzionano sul telefono, senza Internet e senza mandare dati a nessuno.</p>
+  <p>Promemoria e silenzioso a lezione funzionano sul telefono, senza Internet e senza mandare dati a nessuno.</p>
+  <p>Anche la copia nel calendario la fa il telefono, e l'app non manda niente a nessuno: le lezioni (nome del corso, orario, aule e docenti) finiscono nel calendario che scegli, e nella scelta vedi a quale account appartiene. Se è un calendario sincronizzato con un account, per esempio Google, è Android a mandare le lezioni copiate a quel servizio, come per ogni evento che ci scrivi; spesso è così anche per «Quello predefinito del telefono». Se non vuoi, scegli un calendario senza account, se il telefono ne ha uno, o lascia spenta la copia.</p>
 
   <h2 id="posizione">La posizione</h2>
   <p class="dove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Nell'app: Mappe › Mappa di Bari › Dove sono io</span></p>
@@ -240,8 +243,8 @@
 
   <h2 id="altri">Chi altro tocca questi dati</h2>
   <ul class="carta righe">
-    <li><strong>Cloudflare</strong> (Cloudflare, Inc.): fa girare il piccolo server che riceve le segnalazioni, il conteggio anonimo e i rapporti sugli errori e li conserva nel suo database, a cui accedo solo io dopo aver fatto l'accesso. Tratta i dati per mio conto, come responsabile del trattamento, secondo il suo accordo sul trattamento dei dati.</li>
-    <li><strong>GitHub</strong> (GitHub, Inc.): ospita questa pagina, la pagina di download e gli aggiornamenti dell'app. A ogni apertura l'app gli chiede se c'è un aggiornamento, quindi GitHub vede l'indirizzo IP del telefono, come per qualunque download; io non ricevo quei dati. È anche lo strumento, privato, in cui tengo l'elenco delle cose da sistemare: quando una segnalazione diventa un lavoro da fare, ci copio il testo che hai scritto e, se li hai allegati, versione dell'app e corsi, <em>mai il contatto</em>. Anche lì vale il limite dei 12 mesi dalla segnalazione: entro quella data elimino la voce.</li>
+    <li><strong>Cloudflare</strong> (Cloudflare, Inc.): fa girare il piccolo server che riceve le segnalazioni, il conteggio anonimo e i rapporti sugli errori e li conserva nel suo database, a cui accedo solo io dopo aver fatto l'accesso. Gestisce anche l'indirizzo sciamn.mountrose.it, da cui passano questa pagina, la pagina di download e gli scaricamenti dell'app: vede l'indirizzo IP di chi li chiede, come per qualunque sito, e io non lo ricevo. Tratta i dati per mio conto, come responsabile del trattamento, secondo il suo accordo sul trattamento dei dati.</li>
+    <li><strong>GitHub</strong> (GitHub, Inc.): ospita i file di questa pagina, della pagina di download, degli aggiornamenti dell'app, dei dati dei treni, delle piante e della mappa. Quando il telefono li scarica, l'indirizzo dell'app lo rimanda a GitHub, che quindi vede l'indirizzo IP del telefono, come per qualunque download; io non ricevo quei dati. È anche lo strumento, privato, in cui tengo l'elenco delle cose da sistemare: quando una segnalazione diventa un lavoro da fare, ci copio il testo che hai scritto e, se li hai allegati, versione dell'app e corsi, <em>mai il contatto</em>. Anche lì vale il limite dei 12 mesi dalla segnalazione: entro quella data elimino la voce.</li>
   </ul>
   <p>Sono tutte società statunitensi: i dati possono essere trasferiti negli Stati Uniti sulla base dell'EU-U.S. Data Privacy Framework e delle clausole contrattuali standard, come indicano le loro informative. Sulla validità del Data Privacy Framework è pendente un ricorso davanti alla Corte di giustizia dell'UE (causa C-703/25 P).</p>
   <p>Non vendo né cedo dati a nessuno, e non uso pubblicità né servizi di statistiche di terzi: il conteggio anonimo qui sopra è fatto da me, sul mio server.</p>
