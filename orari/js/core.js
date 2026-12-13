@@ -608,7 +608,7 @@
   function dayPlan(events, places) {
     const out = [];
     let st = { fine: null, edificio: '' };
-    for (const ev of events.slice().sort((a, b) => a.inizio.localeCompare(b.inizio))) {
+    for (const ev of events.toSorted((a, b) => a.inizio.localeCompare(b.inizio))) {
       const pausa = pausaTra(st, ev, places);
       if (pausa) out.push(pausa);
       out.push({ tipo: 'lezione', ev });
@@ -1035,6 +1035,13 @@
     return null;
   }
 
+  // Il campo a cui legare l'errore di validaFeedback ('testo' | 'contatto'), null se non ce n'è o se è il tipo
+  // (i segmenti non sono un campo). Si riprova senza il contatto: se l'errore resta, è del testo.
+  function campoErroreFeedback(form) {
+    if (!validaFeedback(form) || validaFeedback({ ...form, testo: 'x', contatto: '' })) return null;
+    return validaFeedback({ ...form, contatto: '' }) ? 'testo' : 'contatto';
+  }
+
   // Corpo da spedire. Versione e corsi partono solo se l'utente lascia acceso "Allega"; i valori
   // sono riportati nei limiti del Worker, così un dato strano non fa rifiutare tutto il messaggio.
   function feedbackPayload(form, ctx) {
@@ -1133,7 +1140,7 @@
     TINTE, luminanza, contrasto, mazzetta, nomeColore, partizioniDaMostrare, tipoDaMostrare, etichettaTipo,
     GIORNI_ABBR, MESI_ABBR, dataBreve, fmtSettimana, plurale,
     SOGLIA_TUTTI, statoPromemoria, prossimaFinestra, fmtFinestra, statoMiei,
-    LIMITI_FEEDBACK, validaFeedback, feedbackPayload, esitoFeedback,
+    LIMITI_FEEDBACK, validaFeedback, campoErroreFeedback, feedbackPayload, esitoFeedback,
     FASCE_PING, FUNZIONI_PING, SEGNALI_TRENI, installazione, fasciaAnzianita, funzioniAccese, registraSegnale, segnaliDopoInvio,
     pingDovuto, corpoPing, pingChiuso, urlPing,
 
