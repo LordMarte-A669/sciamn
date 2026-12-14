@@ -241,6 +241,21 @@
     return [1];
   }
 
+  // Il corso di un calendario: ateneo, codice e sede, senza anno né gruppo ('uniba:7749::2' → 'uniba:7749',
+  // 'poliba:LT16:taranto:1' → 'poliba:LT16:taranto'). Due anni dello stesso corso sono lo stesso corso.
+  const corsoDelCalendario = (k) => chiaveVoce(k || '');
+
+  // Gli anni dell'orario coi calendari scelti (`anniScelti`: settings.anni, la scelta per i calendari di tutto il
+  // corso). La copia salvata ha tutti gli anni di ogni corso (#77): `anniCorsi` dà a ogni corso i suoi, così «A al
+  // 2° anno» più «B al 1°» non mostra A al 1° né B al 2°. `anni`, l'unione, vale per le lezioni senza calendario.
+  // `corsi`: i corsi nell'ordine dei calendari scelti, per scegliere la copia di una lezione in comune (unaPerLezione).
+  function filtroAnni(cals, anniScelti) {
+    const perCorso = Map.groupBy(cals, (c) => corsoDelCalendario(c.k));
+    const anniDi = (cs) => (cs.every((c) => c.y) ? anniPerCalendari(cs) : anniScelti);
+    const anniCorsi = Object.fromEntries([...perCorso].map(([k, cs]) => [k, anniDi(cs)]));
+    return { anni: cals.length ? anniDi(cals) : anniScelti, anniCorsi, corsi: [...perCorso.keys()] };
+  }
+
   const endpoint = (ateneo) => 'https://' + CONFIG.atenei[ateneo].host + '/api/Impegni/getImpegniCalendarioPubblico';
 
   /* ---------- richiesta all'API ---------- */
@@ -306,6 +321,8 @@
   }
 
   // Lezioni della copia salvata che nella risposta nuova non ci sono più.
+  // Per id: una lezione in comune che non arriva più da un corso ma arriva ancora dall'altro non è sparita (la nuova API
+  // la manda), quindi non si ricontrolla sulla vecchia e la copia vecchia non torna: si vede quella che arriva.
   function sparite(prev, next) {
     const ora = new Set((next || []).map((e) => e.id));
     return (prev || []).filter((e) => !ora.has(e.id));
@@ -313,19 +330,58 @@
 
   // Id da ricontrollare sulla vecchia API: le sparite che non erano già sospese (quelle si riportano
   // dalla copia salvata, senza rifare la richiesta a ogni aggiornamento).
-  function daRicontrollare(prev, next) {
-    return sparite(prev, next).filter((e) => !e.sospesa).map((e) => e.id);
+  // `corsiVecchi`: i corsi con calendari vecchi (conSospese); delle altre copie la vecchia non sa niente.
+  function daRicontrollare(prev, next, corsiVecchi) {
+    return sparite(prev, next).filter((e) => !e.sospesa && haVecchia(e, corsiVecchi)).map((e) => e.id);
   }
 
-  // Le sospese la nuova API non le manda. Tornano nell'orario: quelle già viste sospese, e quelle che
-  // la vecchia (`vecchie`) dà come sospese, così il diff dice "annullata" invece di "rimossa".
-  // `vecchie` null = vecchia irraggiungibile: le sparite restano com'erano, meglio una lezione in più
-  // per un aggiornamento che una notifica "rimossa" sbagliata e la lezione persa per sempre.
-  function conSospese(events, prev, vecchie) {
-    const via = sparite(prev, events);
-    const daVecchia = new Map((vecchie || []).filter((e) => e.sospesa).map((e) => [e.id, e]));
-    const tornano = via.filter((e) => e.sospesa || vecchie === null || daVecchia.has(e.id)).map((e) => (!e.sospesa && daVecchia.get(e.id)) || e);
-    return mergeEvents([events, tornano]);
+  // Chi può confermare una copia sparita: la vecchia API del suo corso, se il corso ha calendari vecchi (`ls`;
+  // `corsiVecchi` le chiavi dei corsi, senza = tutti). Una copia da un calendario incollato (`link:`) viene dalla
+  // vecchia stessa: se sparisce, l'ha tolta la fonte, e nessuno la può confermare.
+  const daLinkIncollato = (e) => String(e.cal || '').startsWith('link:');
+  const haVecchia = (e, corsiVecchi) => !daLinkIncollato(e) && (!corsiVecchi || corsiVecchi.includes(corsoDelCalendario(e.cal)));
+
+  // Le sospese la nuova API non le manda. Una copia sparita torna solo se il suo corso ha una vecchia API
+  // (haVecchia) e quella non la smentisce (/tmp/rev7):
+  // - `vecchie` un elenco = la vecchia ha risposto: torna se la dà sospesa (il diff dice "annullata" invece di
+  //   "rimossa"); una già vista sospesa che la vecchia non manda più sparisce;
+  // - `vecchie` null = vecchia irraggiungibile: le sparite restano com'erano, meglio una lezione in più per un
+  //   aggiornamento che una notifica "rimossa" sbagliata e la lezione persa per sempre;
+  // - `vecchie` undefined = non chiesta (nessuna sparita nuova da ricontrollare): le già viste sospese restano, senza
+  //   rifare la richiesta (fino a 12 s) a ogni aggiornamento solo per riconfermarle.
+  // Da un calendario incollato una copia sparita è rimossa. Una già sospesa resta finché la vecchia non la smentisce,
+  // anche senza vecchia API del suo corso; una che sparisce ora, senza vecchia API del suo corso, torna solo se la
+  // vecchia di un altro corso ha risposto e la dà sospesa (vale come «sospesa altrove»). Della vecchia conta solo lo stato: nome e
+  // codice sono quelli del primo dettaglio didattico, di un altro corso in una lezione in comune; la copia resta la
+  // salvata, e la usa così anche il Worker (worker/src/cambi.js).
+  // Ogni copia di una lezione in comune torna con la vecchia del suo corso (chiaveCopia): per id ne restava una sola,
+  // magari del corso che il filtro dell'anno nasconde. Se il suo corso non ha un calendario vecchio vale la sospensione
+  // vista da un altro, sulla copia del suo corso (anno, nome e codice restano i suoi).
+  // Una copia sparita mentre un'altra copia della stessa lezione arriva sospesa (corso del catalogo e calendario incollato
+  // della vecchia API) è sospesa anche lei: torna così, senza chiedere la vecchia API. Se l'altra copia arriva valida
+  // (spostata, cambiata) la sparita non torna: si vede quella che arriva.
+  function conSospese(events, prev, vecchie, corsiVecchi) {
+    const presenti = new Set(events.map(chiaveCopia));
+    const sospesaOra = new Map(events.filter((e) => e.sospesa).map((e) => [e.id, e]));
+    const sospeseAltrove = (prev || []).filter((e) => !presenti.has(chiaveCopia(e)) && sospesaOra.has(e.id) && !daLinkIncollato(e))
+      .map((e) => ({ ...e, sospesa: true, annullato: sospesaOra.get(e.id).annullato }));
+    const sospese = (vecchie || []).filter((e) => e.sospesa);
+    const perCopia = new Map(sospese.map((e) => [chiaveCopia(e), e]));
+    const perId = new Map(sospese.map((e) => [e.id, e]));
+    // la copia salvata con lo stato della vecchia, se la vecchia la dà sospesa
+    const sospesaDa = (e, v) => (v ? { ...e, sospesa: true, annullato: v.annullato } : null);
+    // senza risposta della vecchia (non chiesta, o irraggiungibile): una già sospesa resta, anche senza vecchia del suo
+    // corso (confermata da quella di un altro, non tornava più all'aggiornamento dopo: /tmp/rev9); con la vecchia
+    // irraggiungibile restano anche le altre dei corsi che ce l'hanno
+    const senzaRisposta = (e) => (e.sospesa || (vecchie === null && haVecchia(e, corsiVecchi)) ? e : null);
+    // con la risposta: la sospensione del suo corso, o di un altro (per id: «sospesa altrove»)
+    const conRisposta = (e) => sospesaDa(e, (haVecchia(e, corsiVecchi) && perCopia.get(chiaveCopia(e))) || perId.get(e.id));
+    const torna = (e) => {
+      if (daLinkIncollato(e)) return null;
+      return Array.isArray(vecchie) ? conRisposta(e) : senzaRisposta(e);
+    };
+    const tornano = sparite(prev, events).map(torna).filter(Boolean);
+    return mergeEvents([events, tornano, sospeseAltrove]);
   }
 
   /* ---------- normalizzazione ---------- */
@@ -487,12 +543,20 @@
     return normalizzaLista(data, (raw) => normalizePublicEvent(raw, corsoIds, piani));
   }
 
-  // Più calendari insieme (es. Poliba: corso + insegnamenti comuni del 1° anno): una lezione che
-  // compare in entrambi si tiene una volta sola.
+  // Più calendari insieme (es. Poliba: corso + insegnamenti comuni del 1° anno): una lezione che compare in
+  // entrambi si tiene una volta per corso (`cal` → corsoDelCalendario; senza `cal` una volta sola). Fra due corsi
+  // diversi l'anno, il nome e il codice della stessa lezione possono cambiare (normalizePublicEvent): quale copia si
+  // vede lo decide unaPerLezione coi filtri, che dipendono da scelte (anni, «da dare», «miei corsi») che cambiano dopo
+  // lo scaricamento. L'ordine (ora, nome, id, calendario) è quello dell'orario.
+  // La chiave di una copia: la lezione e il corso da cui viene. Chi tiene le lezioni senza filtrarle (mergeEvents, le
+  // settimane salvate lette insieme, rete.lezioniSalvate) le distingue con questa, non col solo id.
+  const chiaveCopia = (e) => e.id + '|' + (e.cal ? corsoDelCalendario(e.cal) : '');
+
   function mergeEvents(lists) {
     const seen = new Map();
-    for (const l of lists) for (const e of l) if (!seen.has(e.id)) seen.set(e.id, e);
-    return Array.from(seen.values()).sort((a, b) => a.inizio.localeCompare(b.inizio) || a.nome.localeCompare(b.nome));
+    for (const l of lists) for (const e of l) if (!seen.has(chiaveCopia(e))) seen.set(chiaveCopia(e), e);
+    return Array.from(seen.values()).sort((a, b) => a.inizio.localeCompare(b.inizio) || a.nome.localeCompare(b.nome) ||
+      String(a.id).localeCompare(String(b.id)) || String(a.cal || '').localeCompare(String(b.cal || '')));
   }
 
   /* ---------- filtri ---------- */
@@ -514,13 +578,23 @@
     return partizioni.some((p) => rangeContains(p, letter));
   }
 
+  // Gli anni del corso della lezione (f.anniCorsi, da filtroAnni), o quelli di tutti (f.anni) se il corso non c'è.
+  function anniDellaLezione(ev, f) {
+    const corso = ev.cal && corsoDelCalendario(ev.cal);
+    return corso && f.anniCorsi && own(f.anniCorsi, corso) ? f.anniCorsi[corso] : f.anni;
+  }
+  const fuoriAnno = (ev, anni) => anni && anni.length && ev.anno != null && !anni.includes(ev.anno);
+
   const ESCLUSIONI = [
-    (ev, f) => f.anni && f.anni.length && ev.anno != null && !f.anni.includes(ev.anno),
+    // f.extra: le materie di altri anni aggiunte da te («da dare», app/materie.js), che passano il filtro dell'anno
+    (ev, f) => fuoriAnno(ev, anniDellaLezione(ev, f)) && !(f.extra && f.extra.includes(ev.codice)),
     (ev, f) => !partitionMatches(ev.partizioni, f.lettera),
     // una lezione senza indirizzi (comune, o della vecchia API) è di tutti
     (ev, f) => f.indirizzo && ev.indirizzi && ev.indirizzi.length && !ev.indirizzi.includes(f.indirizzo),
     // f.miei = settings.seguiti: null = tutti, una lista = solo quelli (vuota = nessuno; vedi app/impostazioni.js)
     (ev, f) => Array.isArray(f.miei) && !f.miei.includes(ev.codice),
+    // f.archivio: le materie completate (app/materie.js), le cui lezioni escono dall'orario
+    (ev, f) => Array.isArray(f.archivio) && f.archivio.includes(ev.codice),
     (ev, f) => f.search && ![ev.nome, ev.codice, ev.docenti.join(' '), ev.aule.join(' ')].join(' ').toLowerCase().includes(f.search.toLowerCase())
   ];
 
@@ -528,24 +602,81 @@
     return !ESCLUSIONI.some((esclude) => esclude(ev, f || {}));
   }
 
-  function applyFilters(events, f) {
+  // Tutte le copie che passano i filtri, anche più d'una per lezione (mergeEvents): per chi raccoglie codici, nomi o
+  // indirizzi (listSubjects, listIndirizzi, la tab Corsi). Una copia per lezione la dà applyFilters.
+  function filtraCopie(events, f) {
     return events.filter((ev) => passes(ev, f));
   }
 
-  // Elenco insegnamenti distinti (per la scelta "i miei corsi"), filtrato per anno/cognome.
-  function listSubjects(events, f) {
-    const map = new Map();
-    for (const ev of applyFilters(events, { ...f, miei: null, search: '' })) {
-      if (!ev.codice) continue;
-      if (!map.has(ev.codice)) map.set(ev.codice, { codice: ev.codice, nome: ev.nome.replace(/ \+ laboratorio$/i, ''), anno: ev.anno });
+  // La chiave di calendario `x` viene prima di `y`: pezzo per pezzo, i numeri come numeri ('uniba:9' prima di
+  // 'uniba:10'), il resto per codici di carattere e non localeCompare: il giro gira nel sandbox senza ICU (L12).
+  function chiavePrima(x, y) {
+    const a = x.split(':'), b = y.split(':');
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const p = a[i] ?? '', q = b[i] ?? '';
+      if (p !== q) return /^\d+$/.test(p) && /^\d+$/.test(q) ? Number(p) < Number(q) : p < q;
     }
-    return Array.from(map.values()).sort((a, b) => (a.anno || 9) - (b.anno || 9) || a.nome.localeCompare(b.nome));
+    return false;
+  }
+  // il posto del corso della copia fra quelli scelti (f.corsi, da filtroAnni); in fondo se non c'è
+  function postoDelCorso(e, f) {
+    const i = Array.isArray(f.corsi) && e.cal ? f.corsi.indexOf(corsoDelCalendario(e.cal)) : -1;
+    return i < 0 ? Infinity : i;
+  }
+  // La copia `a` è di un corso che viene prima di quello di `b`: scelto prima (decisione del 14/12: la lezione del tuo
+  // primo corso non si vede come «altro corso»), poi con la chiave di calendario minore. false a pari corso.
+  function corsoPrima(a, b, f) {
+    const pa = postoDelCorso(a, f), pb = postoDelCorso(b, f);
+    if (pa !== pb) return pa < pb;
+    const ca = String(a.cal ?? ''), cb = String(b.cal ?? '');
+    return ca !== cb && chiavePrima(ca, cb);
+  }
+  // La copia che rappresenta qualcosa (una lezione, una materia): `a` meglio di `b` se passa i filtri e `b` no, poi se
+  // è di un corso che viene prima. È la regola di unaPerLezione, e la usano anche listSubjects e courseInfo per nome,
+  // anno e intestazione di una materia: la riga della tab Corsi, la scheda e «Da dare» dicono la copia dell'orario.
+  const rappresentaMeglio = (a, b, f) => (passes(a, f) === passes(b, f) ? corsoPrima(a, b, f) : passes(a, f));
+  // `a` viene prima di `b` fra le copie della stessa lezione: il corso, poi il nome e il codice
+  function copiaPrima(a, b, f) {
+    if (corsoPrima(a, b, f) || corsoPrima(b, a, f)) return corsoPrima(a, b, f);
+    for (const campo of ['nome', 'codice']) {
+      const x = String(a[campo] ?? ''), y = String(b[campo] ?? '');
+      if (x !== y) return x < y;
+    }
+    return false;
+  }
+
+  // Quale copia di una lezione in comune si vede: la regola è una sola, qui, e la usano orario, notifiche, busta e
+  // giro in background (applyFilters), il pannello di modifica e i luoghi (app.js, lezioniUniche). Una copia per id:
+  // prima una che passa i filtri completi `f`, poi copiaPrima. Non dipende dall'ordine in cui arrivano le copie
+  // (calendari, risposte del giro, settimane salvate). Gli eventi senza id restano tutti, nel loro ordine.
+  function unaPerLezione(events, f) {
+    const scelta = new Map();
+    const meglio = (a, b) => (passes(a, f) === passes(b, f) ? copiaPrima(a, b, f || {}) : passes(a, f));
+    for (const ev of events) if (ev.id != null && (!scelta.has(ev.id) || meglio(ev, scelta.get(ev.id)))) scelta.set(ev.id, ev);
+    return events.filter((ev) => ev.id == null || scelta.get(ev.id) === ev);
+  }
+
+  // Le lezioni che si vedono: quelle che passano i filtri, una copia per lezione (unaPerLezione).
+  function applyFilters(events, f) {
+    return unaPerLezione(filtraCopie(events, f), f);
+  }
+
+  // Elenco insegnamenti distinti (per la scelta "i miei corsi"), filtrato per anno/cognome. Da tutte le copie: il
+  // codice di una lezione in comune che si vede con la copia dell'altro corso è comunque un insegnamento tuo. Nome e
+  // anno dalla copia che rappresenta la materia (rappresentaMeglio), a pari corso la prima in ordine.
+  function listSubjects(events, f) {
+    const g = { ...f, miei: null, search: '' };
+    const scelta = new Map();
+    for (const ev of filtraCopie(events, g)) {
+      if (ev.codice && (!scelta.has(ev.codice) || rappresentaMeglio(ev, scelta.get(ev.codice), g))) scelta.set(ev.codice, ev);
+    }
+    return Array.from(scelta.values(), (ev) => ({ codice: ev.codice, nome: ev.nome.replace(/ \+ laboratorio$/i, ''), anno: ev.anno })).sort((a, b) => (a.anno || 9) - (b.anno || 9) || a.nome.localeCompare(b.nome));
   }
 
   // Indirizzi distinti delle lezioni che passano gli altri filtri (per la scelta "Indirizzo").
   function listIndirizzi(events, f) {
     const set = new Set();
-    for (const ev of applyFilters(events, { ...f, indirizzo: '', miei: null, search: '' })) for (const i of ev.indirizzi || []) set.add(i);
+    for (const ev of filtraCopie(events, { ...f, indirizzo: '', miei: null, search: '' })) for (const i of ev.indirizzi || []) set.add(i);
     return Array.from(set).sort((a, b) => a.localeCompare(b, 'it'));
   }
 
@@ -762,14 +893,18 @@
       .sort((a, b) => ((a.giorno + 6) % 7) - ((b.giorno + 6) % 7) || a.inizio.localeCompare(b.inizio));
   }
 
-  function courseInfo(events, codice, now) {
-    const evs = events.filter((e) => e.codice === codice).sort((a, b) => a.inizio.localeCompare(b.inizio));
+  // `events` può avere più copie di una lezione in comune: quelle col codice del corso, una per lezione, quella che i
+  // filtri `f` mostrano se c'è (unaPerLezione): l'anno dell'intestazione e di «Completato» è quello che si vede
+  function courseInfo(events, codice, now, f) {
+    const evs = unaPerLezione(events.filter((e) => e.codice === codice), f || {}).sort((a, b) => a.inizio.localeCompare(b.inizio));
     if (!evs.length) return null;
     const t = (now || new Date()).getTime();
+    // nome e anno della materia: la copia che la rappresenta, a pari corso la prima lezione
+    const testa = evs.reduce((m, e) => (rappresentaMeglio(e, m, f || {}) ? e : m));
     return {
       codice,
-      nome: nomeCorso(evs[0].nome),
-      anno: evs[0].anno,
+      nome: nomeCorso(testa.nome),
+      anno: testa.anno,
       // i docenti dell'orario; quelli scritti da te in «Modifica questa lezione» (e non già nell'orario) a parte, così la
       // scheda del corso li segna invece di mescolarli (Mario, 05/12)
       docenti: uniq(evs.filter((e) => !e.docenteTuo).flatMap((e) => e.docenti)),
@@ -829,6 +964,111 @@
       else out.push({ start: w.start, end: w.end });
     }
     return out.slice(0, o.max);
+  }
+
+  /* ---------- promemoria e riepilogo del mattino (app e giro in background) ---------- */
+
+  // Quanti avvisi di lezione e quanti riepiloghi: oltre si riprogramma alla prossima apertura o al prossimo giro.
+  const MAX_AVVISI = 60;
+  const MAX_RIEPILOGHI = 14;
+  // un promemoria che scatterebbe entro 30 s non si programma più
+  const MARGINE_PROMEMORIA = 30000;
+
+  // `piano terra`, `2° piano`; '' se il codice del piano non è un numero (lo stesso testo della scheda della lezione)
+  function pianoBreve(codice) {
+    const n = Number.parseInt(codice, 10);
+    if (Number.isNaN(n)) return '';
+    return n === 0 ? 'piano terra' : n + '° piano';
+  }
+
+  /**
+   * Avvisi di lezione e riepiloghi del mattino da programmare, in ora di Roma: la stessa composizione per l'app
+   * (`scheduleNotifications`, che li traduce per LocalNotifications) e per il giro in background dell'esecutore, che
+   * li passa a Java come `programmate`. Niente date locali: le ore e i giorni vengono da `T`, il modulo tempo.js
+   * (core.js è uno script classico e non lo può importare: glielo passa chi chiama).
+   * `eventi`: le lezioni già con modifiche locali e filtri; le annullate si saltano qui.
+   * `imp.avviso`: minuti prima della lezione (0 = spento); `imp.riepilogo`: 'HH:MM' o falso; `imp.canale`: id del canale.
+   * `imp.nelCalendario`: id delle lezioni che il calendario del telefono ha già, con la stessa firma (#67): niente
+   * avviso di Sciamn, il riepilogo resta. `imp.uscite`: { giorno: istante } dell'ora per uscire dalla stazione,
+   * calcolata da chi conosce sedi e treni; un giorno che manca esce senza quella riga.
+   * Ritorna `[{ chiave, canale, titolo, testo, sottotesto, alle, giorno }]`: prima gli avvisi (per istante, al più 60),
+   * poi i riepiloghi (per giorno, al più 14). `chiave` è `lez|<id>` o `riep|<giorno>`.
+   */
+  function promemoriaDi(eventi, imp, ora, T) {
+    const istante = (iso) => T.istanteIso(iso);
+    const mie = eventi.filter((e) => !e.annullato && istante(e.inizio) !== null);
+    const salta = new Set(imp.nelCalendario || []);
+    const fuori = [];
+    if (imp.avviso) {
+      const avvisi = mie
+        .map((e) => ({ e, alle: istante(e.inizio) - imp.avviso * 60000 }))
+        .filter((x) => x.alle > ora + MARGINE_PROMEMORIA && !salta.has(x.e.id))
+        // il tetto taglia le più lontane; per istante, non per testo: una lezione modificata a mano ha l'ora in UTC
+        .sort((x, y) => x.alle - y.alle)
+        .slice(0, MAX_AVVISI);
+      for (const { e, alle } of avvisi) {
+        fuori.push({
+          chiave: 'lez|' + e.id, canale: imp.canale,
+          titolo: T.oreMinutiRoma(istante(e.inizio)) + ' · ' + e.nome,
+          testo: [e.aule.join(', '), TIPI[e.tipo] && TIPI[e.tipo].label, e.docenti[0]].filter(Boolean).join(' · '),
+          sottotesto: '', alle, giorno: T.dataIso(istante(e.inizio))
+        });
+      }
+    }
+    if (imp.riepilogo) fuori.push(...riepiloghiDi(mie, imp, ora, T));
+    return fuori;
+  }
+
+  // Le lezioni per giorno di Roma ('aaaa-mm-gg' → lezioni, nell'ordine ricevuto), con le date di `T` (trasporti/
+  // tempo.js) e non col fuso del telefono come groupByDay: i giorni dei riepiloghi, e quelli con cui app.js conta
+  // l'uscita dalla stazione (imp.uscite). Una lezione col giorno che non si legge resta fuori.
+  function lezioniPerGiornoRoma(eventi, T) {
+    const perGiorno = new Map();
+    for (const e of eventi) {
+      const g = T.dataIso(T.istanteIso(e.inizio));
+      if (g === null) continue;
+      if (!perGiorno.has(g)) perGiorno.set(g, []);
+      perGiorno.get(g).push(e);
+    }
+    return perGiorno;
+  }
+
+  // I riepiloghi del mattino di `promemoriaDi`: un giorno di Roma per volta, nell'ordine; le lezioni di un giorno
+  // restano nell'ordine ricevuto (la prima è quella da cui si parte).
+  function riepiloghiDi(mie, imp, ora, T) {
+    const [hh, mm] = imp.riepilogo.split(':').map(Number);
+    const perGiorno = lezioniPerGiornoRoma(mie, T);
+    const fuori = [];
+    for (const giorno of [...perGiorno.keys()].sort()) {
+      // le «HH:MM» di Roma di quel giorno con la regola del cambio d'ora di tempo.js (un'ora che non esiste cade
+      // un'ora dopo, una che esiste due volte è la prima): una regola sola, lì
+      const [a, me, g] = giorno.split('-').map(Number);
+      const alle = T.istanteRoma(a, me, g, hh, mm);
+      if (alle <= ora + MARGINE_PROMEMORIA) continue;
+      fuori.push(riepilogoDel(giorno, perGiorno.get(giorno), alle, imp, T));
+      if (fuori.length >= MAX_RIEPILOGHI) break;
+    }
+    return fuori;
+  }
+
+  // Il riepilogo di un giorno: quante lezioni, da dove si parte (aula e piano della prima), quando uscire dalla
+  // stazione se chi chiama lo sa, quando si finisce.
+  function riepilogoDel(giorno, lezioni, alle, imp, T) {
+    const prima = lezioni[0];
+    const fine = lezioni.reduce((m, e) => (T.istanteIso(e.fine) > T.istanteIso(m) ? e.fine : m), prima.fine);
+    const piano = pianoBreve(prima.luoghi && prima.luoghi[0] && prima.luoghi[0].piano);
+    const uscita = imp.uscite && imp.uscite[giorno];
+    const n = lezioni.length;
+    return {
+      chiave: 'riep|' + giorno, canale: imp.canale,
+      titolo: n + ' ' + plurale(n, 'lezione', 'lezioni') + ' oggi · prima alle ' + T.oreMinutiRoma(T.istanteIso(prima.inizio)),
+      testo: [
+        prima.aule[0] && prima.aule[0] + (piano ? ' (' + piano + ')' : ''),
+        Number.isFinite(uscita) && 'esci da Bari Centrale entro le ' + T.oreMinutiRoma(uscita),
+        'finisci alle ' + T.oreMinutiRoma(T.istanteIso(fine))
+      ].filter(Boolean).join(' · '),
+      sottotesto: '', alle, giorno
+    };
   }
 
   /* ---------- pagina Opzioni (righe di riepilogo, pure) ---------- */
@@ -995,7 +1235,7 @@
   const TORNANO_A_OGGI = ['week', 'corsi', 'scegli', 'mappe', 'treni'];
   function backAction(stato) {
     if (stato.overlay) return 'overlay';
-    if (stato.view === 'corso') return 'corsi';
+    if (stato.view === 'corso' || stato.view === 'altri') return 'corsi';
     if (TORNANO_A_OGGI.includes(stato.view)) return 'oggi';
     return 'background';
   }
@@ -1132,8 +1372,8 @@
   return {
     CONFIG, CATALOGO, TIPI,
     dayKey, parseDayKey, addDays, startOfWeek, fmtTime,
-    chiaveCorso, calendario, calendariValidi, etichettaCalendario, cercaCorsi, siglaCorso, MAX_RISULTATI, risultatiScelta, tipiCorsi, DIPARTIMENTI, dipartimentiCorsi, paginaCorso, anniPerCalendari, endpoint,
-    buildRequestBody, corpoRichiesta, intervalloSettimana, TETTO_PUBBLICA, urlPubblico, urlAula, dimezza, auleDaChiedere, eventiDelCalendario, daRicontrollare, conSospese, prettyName, titleCase, cleanPartizione, indirizziDa, normalizeEvent, normalizePublicEvent, normalizeResponse, normalizePublicResponse, mergeEvents, dndWindows,
+    chiaveCorso, calendario, calendariValidi, etichettaCalendario, cercaCorsi, siglaCorso, MAX_RISULTATI, risultatiScelta, tipiCorsi, DIPARTIMENTI, dipartimentiCorsi, paginaCorso, anniPerCalendari, corsoDelCalendario, filtroAnni, endpoint,
+    buildRequestBody, corpoRichiesta, intervalloSettimana, TETTO_PUBBLICA, urlPubblico, urlAula, dimezza, auleDaChiedere, eventiDelCalendario, daRicontrollare, conSospese, prettyName, titleCase, cleanPartizione, indirizziDa, normalizeEvent, normalizePublicEvent, normalizeResponse, normalizePublicResponse, mergeEvents, chiaveCopia, filtraCopie, unaPerLezione, dndWindows, promemoriaDi, lezioniPerGiornoRoma,
     rangeContains, partitionMatches, passes, applyFilters, listSubjects, listIndirizzi,
     groupByDay, nowState, minutesUntil, diffSchedules, toICS, foldLine,
     walkMinutes, walkMetres, dayPlan, commute, N_COLORI, courseColor, coloreCss, courseInfo, roomKey,
