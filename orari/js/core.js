@@ -372,8 +372,11 @@
     const sospesaDa = (e, v) => (v ? { ...e, sospesa: true, annullato: v.annullato } : null);
     // senza risposta della vecchia (non chiesta, o irraggiungibile): una già sospesa resta, anche senza vecchia del suo
     // corso (confermata da quella di un altro, non tornava più all'aggiornamento dopo: /tmp/rev9); con la vecchia
-    // irraggiungibile restano anche le altre dei corsi che ce l'hanno
-    const senzaRisposta = (e) => (e.sospesa || (vecchie === null && haVecchia(e, corsiVecchi)) ? e : null);
+    // irraggiungibile restano anche le altre dei corsi che ce l'hanno. Senza vecchia del suo corso la sospesa non resta
+    // se sparisce anche la copia del calendario incollato: è la vecchia API, e l'ha smentita
+    const smentite = new Set(sparite(prev, events).filter(daLinkIncollato).map((e) => e.id));
+    const restaSospesa = (e) => e.sospesa && (haVecchia(e, corsiVecchi) || !smentite.has(e.id));
+    const senzaRisposta = (e) => (restaSospesa(e) || (vecchie === null && haVecchia(e, corsiVecchi)) ? e : null);
     // con la risposta: la sospensione del suo corso, o di un altro (per id: «sospesa altrove»)
     const conRisposta = (e) => sospesaDa(e, (haVecchia(e, corsiVecchi) && perCopia.get(chiaveCopia(e))) || perId.get(e.id));
     const torna = (e) => {
@@ -1282,14 +1285,16 @@
     return validaFeedback({ ...form, contatto: '' }) ? 'testo' : 'contatto';
   }
 
-  // Corpo da spedire. Versione e corsi partono solo se l'utente lascia acceso "Allega"; i valori
-  // sono riportati nei limiti del Worker, così un dato strano non fa rifiutare tutto il messaggio.
+  // Corpo da spedire. Versione, corsi e dati del telefono partono solo se l'utente lascia acceso "Allega"; i valori
+  // sono riportati nei limiti del Worker, così un dato strano non fa rifiutare tutto il messaggio. ctx.telefono arriva
+  // già nei limiti da app/telefono.js › datiTelefono, e se è vuoto non parte.
   function feedbackPayload(form, ctx) {
     const L = LIMITI_FEEDBACK;
     const p = { tipo: form.tipo, testo: String(form.testo || '').trim(), contatto: String(form.contatto || '').trim() };
     if (!form.allega) return p;
     p.app = { versione: String(ctx.versione || '').slice(0, L.versione), nativa: String(ctx.nativa || '').slice(0, L.versione), piattaforma: ctx.piattaforma };
     p.corsi = (ctx.corsi || []).filter((c) => typeof c === 'string' && c.length <= L.corso).slice(0, L.corsi);
+    if (ctx.telefono && Object.keys(ctx.telefono).length) p.telefono = { ...ctx.telefono };
     return p;
   }
 
