@@ -1,3 +1,4 @@
+// @ts-check
 /* Sciamn — logica pura (nessun DOM, nessun fetch): testabile da Node, riusata dal browser. */
 (function (root, factory) {
   // CONFIG (atenei) e CATALOGO (calendari dei corsi, generato) vivono in config.js e catalogo.js,
@@ -522,6 +523,7 @@
 
   // Le stesse regole per entrambe le API: scarta i record incompleti e le indisponibilità, toglie i
   // doppioni per id, ordina per inizio e nome. Cambia solo come si costruisce il singolo evento.
+  const DATA_ISO = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):[0-5]\d/;
   function normalizzaLista(data, faiEvento) {
     const arr = Array.isArray(data) ? data : [data].filter(Boolean);
     const seen = new Set();
@@ -530,6 +532,9 @@
       // record incompleti; festività e chiusure ("Tutti i Santi"): eventi di 24 ore senza nome né corso
       if (!raw || !raw.dataInizio || !raw.dataFine || raw.indisponibilita === true) continue;
       const ev = faiEvento(raw);
+      // una data non vuota ma illeggibile (mai vista dal vero, #106): sulla card darebbe «NaN:NaN». Si guarda la forma
+      // ISO che Cineca manda sempre («2026-10-12T06:30:00.000Z»), non Date.parse: questa funzione gira anche nel sandbox
+      if (!DATA_ISO.test(ev.inizio) || !DATA_ISO.test(ev.fine)) continue;
       if (seen.has(ev.id)) continue;
       seen.add(ev.id);
       out.push(ev);
@@ -731,7 +736,7 @@
   // La pausa (e l'eventuale cambio di edificio) tra l'ultima lezione valida (`st`) e `ev`; null se non c'è.
   function pausaTra(st, ev, places) {
     if (ev.annullato || !st.fine) return null;
-    const min = Math.round((new Date(ev.inizio) - new Date(st.fine)) / 60000);
+    const min = Math.round((new Date(ev.inizio).getTime() - new Date(st.fine).getTime()) / 60000);
     const b = edificioDi(ev), cambio = !!(b && st.edificio && b !== st.edificio);
     if (!(min > 0) && !cambio) return null;
     return { tipo: 'pausa', inizio: st.fine, fine: ev.inizio, minuti: Math.max(0, min), cambioEdificio: cambio, piedi: cambio ? walkMinutes(places, st.edificio, b) : 0, metri: cambio ? walkMetres(places, st.edificio, b) : null };
@@ -794,6 +799,7 @@
   // saturazione HSL 0,85 (calcolo in docs/mockup/colore.html). Niente rosso puro: è "adesso".
   // Ordine = griglia: 12 tinte in due blocchi da 6 (caldi, freddi), righe chiaro → scuro.
   const TONI = ['chiaro', 'medio', 'scuro'];
+  /** @type {Array<[string, number, string[]]>} */
   const TINTE = [
     ['Mattone', 20, ['#ed621d', '#c94e10', '#a4400d']],
     ['Arancio', 35, ['#c97c10', '#a8670e', '#87530b']],
@@ -849,6 +855,7 @@
   }
 
   // La tinta in gradi (0-360) di un colore [r, g, b] in 0-1; null se è un grigio (poca saturazione).
+  /** @param {number[]} param0  [r, g, b] fra 0 e 1 */
   function tintaDi([r, g, b]) {
     const max = Math.max(r, g, b), d = max - Math.min(r, g, b);
     if (d < 0.12) return null;
@@ -1127,7 +1134,8 @@
   /* ---------- .ics ---------- */
 
   const enc = typeof TextEncoder !== 'undefined' ? new TextEncoder() : null;
-  const byteLen = (s) => (enc ? enc.encode(s).length : Buffer.byteLength(s, 'utf8'));
+  // senza TextEncoder (i test caricano core.js in un contesto vm) conta Buffer di Node; il cast tiene buono tsc
+  const byteLen = (s) => (enc ? enc.encode(s).length : /** @type {any} */ (globalThis).Buffer.byteLength(s, 'utf8'));
 
   function icsEscape(s) {
     return String(s).replaceAll('\\', '\\\\').replaceAll(';', '\\;').replaceAll(',', '\\,').replace(/\r?\n/g, '\\n');
@@ -1301,7 +1309,7 @@
   // Risposta del Worker → testo per l'utente. status null = la richiesta non è proprio partita.
   function esitoFeedback(status) {
     if (status === 204) return { ok: true, msg: 'Inviato, grazie!' };
-    if (status == null) return { ok: false, msg: 'Sei offline: il messaggio resta qui, riprova.' };
+    if (status == null) return { ok: false, msg: 'Senza rete: il messaggio resta qui, riprova.' };
     if (status === 429) return { ok: false, msg: 'Troppi invii, riprova tra un minuto.' };
     if (status === 503) return { ok: false, msg: 'Le segnalazioni sono chiuse per ora, riprova più tardi.' };
     if (status === 400 || status === 413) return { ok: false, msg: 'Il messaggio non è stato accettato: controlla il testo.' };
@@ -1326,7 +1334,7 @@
   // Math.round: i giorni del cambio d'ora durano 23 o 25 ore. Un orologio tornato indietro dà '0'.
   function fasciaAnzianita(inst, oggi) {
     if (inst.preesistente) return 'pre';
-    const giorni = Math.round((parseDayKey(oggi) - parseDayKey(inst.giorno)) / 86400000);
+    const giorni = Math.round((parseDayKey(oggi).getTime() - parseDayKey(inst.giorno).getTime()) / 86400000);
     if (giorni <= 0) return '0';
     if (giorni < 7) return '1-6';
     return giorni < 30 ? '7-29' : '30+';
