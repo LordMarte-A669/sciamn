@@ -160,6 +160,13 @@
     return DIPARTIMENTI.map((_, i) => i).filter((i) => ci.has(i));
   }
 
+  // Il dipartimento del corso di un calendario, '' se il catalogo non lo sa (un calendario incollato): con questo
+  // rete.js sceglie il calendario accademico del Politecnico, Architettura-Design o Ingegneria (#62).
+  function dipartimentoCalendario(k) {
+    const p = PAGINE[chiaveVoce(k)];
+    return (p && DIPARTIMENTI[p[0]]) || '';
+  }
+
   // Corsi del catalogo (un corso = le sue varianti per anno/gruppo), per ateneo, tipo e ricerca. Ogni
   // parola cercata deve comparire in nome, tipo, sede o codice ("ing inf" trova Ingegneria
   // informatica), anche con un refuso; chi la contiene giusta viene prima di chi la contiene sbagliata.
@@ -1385,7 +1392,7 @@
   return {
     CONFIG, CATALOGO, TIPI,
     dayKey, parseDayKey, addDays, startOfWeek, fmtTime,
-    chiaveCorso, calendario, calendariValidi, etichettaCalendario, cercaCorsi, siglaCorso, MAX_RISULTATI, risultatiScelta, tipiCorsi, DIPARTIMENTI, dipartimentiCorsi, paginaCorso, anniPerCalendari, corsoDelCalendario, filtroAnni, endpoint,
+    chiaveCorso, calendario, calendariValidi, etichettaCalendario, cercaCorsi, siglaCorso, MAX_RISULTATI, risultatiScelta, tipiCorsi, DIPARTIMENTI, dipartimentiCorsi, dipartimentoCalendario, paginaCorso, anniPerCalendari, corsoDelCalendario, filtroAnni, endpoint,
     buildRequestBody, corpoRichiesta, intervalloSettimana, TETTO_PUBBLICA, urlPubblico, urlAula, dimezza, auleDaChiedere, eventiDelCalendario, daRicontrollare, conSospese, prettyName, titleCase, cleanPartizione, indirizziDa, normalizeEvent, normalizePublicEvent, normalizeResponse, normalizePublicResponse, mergeEvents, chiaveCopia, filtraCopie, unaPerLezione, dndWindows, promemoriaDi, lezioniPerGiornoRoma,
     rangeContains, partitionMatches, passes, applyFilters, listSubjects, listIndirizzi,
     groupByDay, nowState, minutesUntil, diffSchedules, toICS, foldLine,
