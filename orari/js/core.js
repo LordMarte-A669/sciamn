@@ -325,7 +325,7 @@
   // La nuova API scarica tutto il corso (l'anno non si chiede, vedi urlPubblico): un calendario di un
   // anno tiene quell'anno e le lezioni senza anno, così due calendari di anni diversi non si mescolano.
   function eventiDelCalendario(events, cal) {
-    return cal && cal.y ? events.filter((e) => e.anno === cal.y || e.anno == null) : events;
+    return cal && cal.y ? events.filter((e) => e.anno == null || anniDi(e).includes(cal.y)) : events;
   }
 
   // Lezioni della copia salvata che nella risposta nuova non ci sono più.
@@ -437,8 +437,56 @@
     return out;
   }
 
+  // I corsi di una risposta della vecchia API, che non dice per quale corso è il calendario: i `corsoId` presenti in
+  // tutte le lezioni (uno nei calendari di corso, 4–8 in quelli comuni del Politecnico; docs/cineca-nuova.md). Con meno
+  // di due lezioni ogni corso sarebbe «in tutte»: vuoto, e valgono tutti i dettagli.
+  function corsiComuni(lezioni) {
+    const insiemi = lezioni.map((raw) => new Set(((raw.evento && raw.evento.dettagliDidattici) || []).map((d) => d.corsoId).filter(Boolean))).filter((x) => x.size);
+    if (insiemi.length < 2) return [];
+    return Array.from(insiemi[0]).filter((id) => insiemi.every((x) => x.has(id)));
+  }
+
+  // I dettagli didattici del proprio corso: quelli degli altri corsi di una lezione in comune hanno un altro anno e un
+  // altro codice. Corso non riconosciuto: meglio tutti.
+  function mieiDettagli(raw, corsoIds) {
+    const tutti = (raw.evento && raw.evento.dettagliDidattici) || [];
+    const miei = tutti.filter((d) => (corsoIds || []).includes(d.corsoId));
+    return miei.length ? miei : tutti;
+  }
+
+  // La chiave della materia (#104): il `codiceAF` dell'attività didattica, l'esame sul libretto. Il `codice` è quello
+  // dell'unità didattica dentro l'esame, e spesso è solo il suo numero («UD-1» vale per decine di materie): senza
+  // `codiceAF` un numero così prende anche il nome. Niente `:` né `|`: separano le azioni (materie.gestisci) e le regole
+  // «ogni settimana» (modifiche.chiaveSempre).
+  const UNITA_GENERICA = /^UD\s*-?\s*\d+$/i;
+  function chiaveMateria(codiceAF, unita, nome) {
+    const chiave = codiceAF || (UNITA_GENERICA.test(unita) ? unita + ' ' + nome : unita);
+    return String(chiave || '').replace(/[:|]/g, ' ').trim();
+  }
+
+  // Nome, anno e chiave di una lezione dai dettagli del proprio corso; `raccolta`: gli stessi campi come li dà la vecchia
+  // API in cima all'evento, per una lezione senza dettagli. Solo quando servono, per non gonfiare copia, busta e sandbox:
+  // `modulo` (il codice dell'unità, chiave fino alla 1.5.0: lo legge app/migra-materie.js), `codici` (tutti i `codiceAF`
+  // del proprio corso, se più d'uno) e `anni` (tutti gli anni del proprio corso, se più d'uno; `anno` resta il primo).
+  function identita(dettagli, raccolta) {
+    const d0 = dettagli.find((d) => d.codiceAF) || dettagli[0] || raccolta;
+    const nome = prettyName(d0.nome || raccolta.nome) || 'Insegnamento';
+    const unita = raccolta.codice || d0.codice || '';
+    const codice = chiaveMateria(d0.codiceAF, d0.codice || unita, nome);
+    const codici = uniq([codice, ...dettagli.map((d) => chiaveMateria(d.codiceAF, '', ''))]);
+    const anni = Array.from(new Set([d0, ...dettagli].filter((d) => d.annoCorso != null).map((d) => Number(d.annoCorso))));
+    return {
+      codice, nome, anno: d0.annoCorso == null ? null : Number(d0.annoCorso),
+      extra: { ...(unita && unita !== codice ? { modulo: unita } : {}), ...(codici.length > 1 ? { codici } : {}), ...(anni.length > 1 ? { anni } : {}) }
+    };
+  }
+
+  // Tutti i codici e tutti gli anni di una lezione: quasi sempre uno solo
+  const codiciDi = (ev) => ev.codici || [ev.codice];
+  const anniDi = (ev) => ev.anni || [ev.anno];
+
   // Parte comune ai due normalizzatori (vecchia e nuova API): tutto ciò che si ricava allo stesso modo
-  // dalla risposta grezza. `campi` porta le differenze (id, codice, nome, anno, tipo, partizioni,
+  // dalla risposta grezza. `campi` porta le differenze (id, materia da `identita`, tipo, partizioni,
   // indirizzi, luoghi), che le due API espongono in punti diversi.
   function costruisciEvento(raw, campi) {
     // Codici di stato di Cineca UP (dal frontend ufficiale, costante statiImpegno):
@@ -448,9 +496,10 @@
     const annullato = stato === 'A' || stato === 'E' || stato === 'R' || sospesa || raw.attivo === false;
     return {
       id: campi.id,
-      codice: campi.codice,
-      nome: campi.nome,
-      anno: campi.anno,
+      codice: campi.materia.codice,
+      nome: campi.materia.nome,
+      anno: campi.materia.anno,
+      ...campi.materia.extra,
       tipo: campi.tipo,
       docenti: uniq((raw.docenti || []).map((d) => titleCase(d.nome + ' ' + d.cognome))),
       aule: uniq((raw.aule || []).map((a) => a.descrizione)),
@@ -468,7 +517,9 @@
     };
   }
 
-  function normalizeEvent(raw) {
+  // Evento della vecchia API. `corsoIds`: i corsi del calendario (corsiComuni); in cima all'evento Cineca mette nome,
+  // codice e anno del primo dettaglio, che in una lezione in comune può essere di un altro corso.
+  function normalizeEvent(raw, corsoIds) {
     const partizioni = uniq(
       (raw.evento && raw.evento.dettagliDidattici || []).map((d) => cleanPartizione(d.partizione && d.partizione.descrizione))
     );
@@ -483,9 +534,7 @@
     })).filter((l) => l.aula);
     return costruisciEvento(raw, {
       id: raw.id || (raw.eventoId + '@' + raw.dataInizio),
-      codice: raw.codiceAttivita || '',
-      nome: prettyName(raw.nome) || 'Insegnamento',
-      anno: raw.annoCorso == null ? null : Number(raw.annoCorso),
+      materia: identita(mieiDettagli(raw, corsoIds), { codice: raw.codiceAttivita || '', nome: raw.nome, annoCorso: raw.annoCorso }),
       tipo: raw.tipoAttivita && raw.tipoAttivita.codice || '',
       partizioni,
       luoghi,
@@ -500,11 +549,7 @@
   // degli altri non ci riguardano); `piani` = aule con il piano (aule.json), perché qui l'aula non lo
   // porta. Stessi campi e stesse regole di normalizeEvent, più `indirizzi`.
   function normalizePublicEvent(raw, corsoIds, piani) {
-    const tutti = (raw.evento && raw.evento.dettagliDidattici) || [];
-    const idCorsi = corsoIds || [];
-    let dettagli = tutti.filter((d) => idCorsi.includes(d.corsoId));
-    if (!dettagli.length) dettagli = tutti; // corso non riconosciuto: meglio mostrarli tutti
-    const d0 = dettagli[0] || {};
+    const dettagli = mieiDettagli(raw, corsoIds);
     const luoghi = (raw.aule || []).map((a) => {
       const p = piani?.[a.id]?.piano || {};
       return {
@@ -518,9 +563,7 @@
     }).filter((l) => l.aula);
     return costruisciEvento(raw, {
       id: raw.id || (raw.eventoId + '@' + raw.dataInizio),
-      codice: d0.codice || '',
-      nome: prettyName(d0.nome) || 'Insegnamento',
-      anno: d0.annoCorso == null ? null : Number(d0.annoCorso),
+      materia: identita(dettagli, { codice: dettagli[0] && dettagli[0].codice }),
       tipo: raw.evento && raw.evento.tipoAttivita && raw.evento.tipoAttivita.codice || '',
       partizioni: uniq(dettagli.map((d) => cleanPartizione(d.partizione && d.partizione.descrizione))),
       luoghi,
@@ -531,13 +574,12 @@
   // Le stesse regole per entrambe le API: scarta i record incompleti e le indisponibilità, toglie i
   // doppioni per id, ordina per inizio e nome. Cambia solo come si costruisce il singolo evento.
   const DATA_ISO = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):[0-5]\d/;
-  function normalizzaLista(data, faiEvento) {
-    const arr = Array.isArray(data) ? data : [data].filter(Boolean);
+  // record incompleti; festività e chiusure ("Tutti i Santi"): eventi di 24 ore senza nome né corso
+  const lezioniVere = (data) => (Array.isArray(data) ? data : [data]).filter((raw) => raw && raw.dataInizio && raw.dataFine && raw.indisponibilita !== true);
+  function normalizzaLista(lezioni, faiEvento) {
     const seen = new Set();
     const out = [];
-    for (const raw of arr) {
-      // record incompleti; festività e chiusure ("Tutti i Santi"): eventi di 24 ore senza nome né corso
-      if (!raw || !raw.dataInizio || !raw.dataFine || raw.indisponibilita === true) continue;
+    for (const raw of lezioni) {
       const ev = faiEvento(raw);
       // una data non vuota ma illeggibile (mai vista dal vero, #106): sulla card darebbe «NaN:NaN». Si guarda la forma
       // ISO che Cineca manda sempre («2026-10-12T06:30:00.000Z»), non Date.parse: questa funzione gira anche nel sandbox
@@ -550,12 +592,13 @@
   }
 
   function normalizeResponse(data) {
-    return normalizzaLista(data, (raw) => normalizeEvent(raw));
+    const lezioni = lezioniVere(data), corsi = corsiComuni(lezioni);
+    return normalizzaLista(lezioni, (raw) => normalizeEvent(raw, corsi));
   }
 
   // Nuova API pubblica: come normalizeResponse ma con i corsi del calendario e le aule col piano.
   function normalizePublicResponse(data, corsoIds, piani) {
-    return normalizzaLista(data, (raw) => normalizePublicEvent(raw, corsoIds, piani));
+    return normalizzaLista(lezioniVere(data), (raw) => normalizePublicEvent(raw, corsoIds, piani));
   }
 
   // Più calendari insieme (es. Poliba: corso + insegnamenti comuni del 1° anno): una lezione che compare in
@@ -598,18 +641,27 @@
     const corso = ev.cal && corsoDelCalendario(ev.cal);
     return corso && f.anniCorsi && own(f.anniCorsi, corso) ? f.anniCorsi[corso] : f.anni;
   }
-  const fuoriAnno = (ev, anni) => anni && anni.length && ev.anno != null && !anni.includes(ev.anno);
+  // una lezione di più anni del corso è di ognuno: fuori solo se nessuno è fra quelli scelti
+  const fuoriAnno = (ev, anni) => anni && anni.length && ev.anno != null && !anniDi(ev).some((a) => anni.includes(a));
+  // Uno dei codici della lezione è nella lista
+  const fra = (ev, lista) => Array.isArray(lista) && codiciDi(ev).some((c) => lista.includes(c));
+  // Le materie completate: il codice della lezione in archivio la toglie sempre; un altro dei suoi codici (la variante di
+  // un'altra coorte) no, se il suo l'hai scelto tu.
+  function archiviata(ev, f) {
+    if (!fra(ev, f.archivio)) return false;
+    return f.archivio.includes(ev.codice) || !(f.extra && f.extra.includes(ev.codice) || f.miei && f.miei.includes(ev.codice));
+  }
 
   const ESCLUSIONI = [
     // f.extra: le materie di altri anni aggiunte da te («da dare», app/materie.js), che passano il filtro dell'anno
-    (ev, f) => fuoriAnno(ev, anniDellaLezione(ev, f)) && !(f.extra && f.extra.includes(ev.codice)),
+    (ev, f) => fuoriAnno(ev, anniDellaLezione(ev, f)) && !fra(ev, f.extra),
     (ev, f) => !partitionMatches(ev.partizioni, f.lettera),
     // una lezione senza indirizzi (comune, o della vecchia API) è di tutti
     (ev, f) => f.indirizzo && ev.indirizzi && ev.indirizzi.length && !ev.indirizzi.includes(f.indirizzo),
     // f.miei = settings.seguiti: null = tutti, una lista = solo quelli (vuota = nessuno; vedi app/impostazioni.js)
-    (ev, f) => Array.isArray(f.miei) && !f.miei.includes(ev.codice),
+    (ev, f) => Array.isArray(f.miei) && !fra(ev, f.miei),
     // f.archivio: le materie completate (app/materie.js), le cui lezioni escono dall'orario
-    (ev, f) => Array.isArray(f.archivio) && f.archivio.includes(ev.codice),
+    archiviata,
     (ev, f) => f.search && ![ev.nome, ev.codice, ev.docenti.join(' '), ev.aule.join(' ')].join(' ').toLowerCase().includes(f.search.toLowerCase())
   ];
 
@@ -678,14 +730,19 @@
 
   // Elenco insegnamenti distinti (per la scelta "i miei corsi"), filtrato per anno/cognome. Da tutte le copie: il
   // codice di una lezione in comune che si vede con la copia dell'altro corso è comunque un insegnamento tuo. Nome e
-  // anno dalla copia che rappresenta la materia (rappresentaMeglio), a pari corso la prima in ordine.
+  // anno dalla copia che rappresenta la materia (rappresentaMeglio), a pari corso la prima in ordine. `codici`: tutti
+  // quelli delle sue lezioni, il suo per primo (chi segue o completa una materia può averla salvata con un altro).
   function listSubjects(events, f) {
     const g = { ...f, miei: null, search: '' };
-    const scelta = new Map();
+    const perCodice = new Map();
     for (const ev of filtraCopie(events, g)) {
-      if (ev.codice && (!scelta.has(ev.codice) || rappresentaMeglio(ev, scelta.get(ev.codice), g))) scelta.set(ev.codice, ev);
+      if (!ev.codice) continue;
+      if (perCodice.has(ev.codice)) perCodice.get(ev.codice).push(ev); else perCodice.set(ev.codice, [ev]);
     }
-    return Array.from(scelta.values(), (ev) => ({ codice: ev.codice, nome: ev.nome.replace(/ \+ laboratorio$/i, ''), anno: ev.anno })).sort((a, b) => (a.anno || 9) - (b.anno || 9) || a.nome.localeCompare(b.nome));
+    return Array.from(perCodice, ([codice, evs]) => {
+      const testa = evs.reduce((m, e) => (rappresentaMeglio(e, m, g) ? e : m));
+      return { codice, codici: uniq([codice, ...evs.flatMap(codiciDi)]), nome: esameDi(evs, testa).nome, anno: testa.anno };
+    }).sort((a, b) => (a.anno || 9) - (b.anno || 9) || a.nome.localeCompare(b.nome));
   }
 
   // Indirizzi distinti delle lezioni che passano gli altri filtri (per la scelta "Indirizzo").
@@ -889,6 +946,19 @@
   }
 
   const nomeCorso = (nome) => String(nome || '').replace(/ \+ laboratorio$/i, '');
+  const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+  // Il nome di un esame e i suoi moduli (#104). Cineca scrive «Esame - modulo»: si accorcia solo se fra le lezioni ci
+  // sono più moduli con la stessa testa. Con uno solo il nome resta intero: « - » sta anche nei nomi di materie senza
+  // moduli, e la testa da sola non le distingue («Lingua e traduzione»). `testa`: la lezione che dà il nome se no.
+  // I nomi non si confrontano mai fra codici diversi.
+  function esameDi(evs, testa) {
+    const nomi = uniq(evs.map((e) => nomeCorso(e.nome)));
+    const esame = nomi[0].split(' - ')[0];
+    if (nomi.length < 2 || nomi.some((n) => n.split(' - ')[0] !== esame)) return { nome: nomeCorso(testa.nome), moduli: [] };
+    const docenti = (n) => uniq(evs.filter((e) => nomeCorso(e.nome) === n && !e.docenteTuo).flatMap((e) => e.docenti));
+    return { nome: esame, moduli: nomi.map((n) => ({ nome: maiuscola(n.slice(esame.length + 3)) || n, docenti: docenti(n) })) };
+  }
 
   // Tutto quello che si sa di un corso dalle settimane in cache: orari ricorrenti, docenti, aule.
   // Gli orari ricorrenti di un corso (giorno, ore, tipo), lunedì prima, poi per ora; ognuno con le sue aule e la prima
@@ -913,14 +983,16 @@
   // `events` può avere più copie di una lezione in comune: quelle col codice del corso, una per lezione, quella che i
   // filtri `f` mostrano se c'è (unaPerLezione): l'anno dell'intestazione e di «Completato» è quello che si vede
   function courseInfo(events, codice, now, f) {
-    const evs = unaPerLezione(events.filter((e) => e.codice === codice), f || {}).sort((a, b) => a.inizio.localeCompare(b.inizio));
+    const sue = events.filter((e) => e.codice === codice);
+    // una materia completata o «da dare» salvata col codice di un'altra coorte: le lezioni che lo portano in `codici`
+    const evs = unaPerLezione(sue.length ? sue : events.filter((e) => codiciDi(e).includes(codice)), f || {}).sort((a, b) => a.inizio.localeCompare(b.inizio));
     if (!evs.length) return null;
     const t = (now || new Date()).getTime();
     // nome e anno della materia: la copia che la rappresenta, a pari corso la prima lezione
     const testa = evs.reduce((m, e) => (rappresentaMeglio(e, m, f || {}) ? e : m));
     return {
       codice,
-      nome: nomeCorso(testa.nome),
+      ...esameDi(evs, testa), // `nome` e `moduli` ([{ nome, docenti }], vuoto con un modulo solo)
       anno: testa.anno,
       // i docenti dell'orario; quelli scritti da te in «Modifica questa lezione» (e non già nell'orario) a parte, così la
       // scheda del corso li segna invece di mescolarli (Mario, 05/12)
@@ -1394,7 +1466,7 @@
     dayKey, parseDayKey, addDays, startOfWeek, fmtTime,
     chiaveCorso, calendario, calendariValidi, etichettaCalendario, cercaCorsi, siglaCorso, MAX_RISULTATI, risultatiScelta, tipiCorsi, DIPARTIMENTI, dipartimentiCorsi, dipartimentoCalendario, paginaCorso, anniPerCalendari, corsoDelCalendario, filtroAnni, endpoint,
     buildRequestBody, corpoRichiesta, intervalloSettimana, TETTO_PUBBLICA, urlPubblico, urlAula, dimezza, auleDaChiedere, eventiDelCalendario, daRicontrollare, conSospese, prettyName, titleCase, cleanPartizione, indirizziDa, normalizeEvent, normalizePublicEvent, normalizeResponse, normalizePublicResponse, mergeEvents, chiaveCopia, filtraCopie, unaPerLezione, dndWindows, promemoriaDi, lezioniPerGiornoRoma,
-    rangeContains, partitionMatches, passes, applyFilters, listSubjects, listIndirizzi,
+    rangeContains, partitionMatches, passes, applyFilters, codiciDi, listSubjects, listIndirizzi,
     groupByDay, nowState, minutesUntil, diffSchedules, toICS, foldLine,
     walkMinutes, walkMetres, dayPlan, commute, N_COLORI, courseColor, coloreCss, courseInfo, roomKey,
     TINTE, luminanza, contrasto, mazzetta, nomeColore, partizioniDaMostrare, tipoDaMostrare, etichettaTipo,
