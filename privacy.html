@@ -100,7 +100,7 @@
   <div>
     <h1>Informativa privacy di Sciamn</h1>
     <!-- la data: si cambiano insieme datetime e testo, prima di ogni release che tratta dati in più -->
-    <p class="agg">Aggiornata il <time datetime="2026-12-22">22 dicembre 2026</time></p>
+    <p class="agg">Aggiornata il <time datetime="2026-12-23">23 dicembre 2026</time></p>
     <p class="meta">App non ufficiale, non collegata all'Università di Bari né al Politecnico di Bari.</p>
   </div>
 </header>
@@ -142,18 +142,18 @@
   <h2 id="terzi">A chi si collega l'app, senza passare da me</h2>
   <p>Aggiornamenti, dati dei treni, piante e mappa si scaricano dall'indirizzo dell'app, sciamn.mountrose.it, che rimanda subito il telefono a GitHub, dove stanno i file. Quell'indirizzo lo gestisce Cloudflare per mio conto: Cloudflare e poi GitHub vedono l'indirizzo IP del telefono, come per qualunque download. Io quei dati non li ricevo.</p>
   <ul class="carta righe">
-    <li><strong>Orari delle lezioni</strong>: il telefono li chiede direttamente al sistema pubblico degli orari dell'ateneo (Cineca, "University Planner"). Come per qualunque sito, quel servizio vede l'indirizzo IP del telefono.</li>
+    <li><strong>Orari delle lezioni</strong>: il telefono li chiede direttamente al sistema pubblico degli orari dell'ateneo (Cineca, "University Planner"). Come per qualunque sito, quel servizio vede l'indirizzo IP del telefono. Dalla versione 1.6.0, se usi promemoria, riepilogo del mattino o silenzioso a lezione, il telefono li chiede anche una volta al giorno, la mattina presto, ad app chiusa, per tenerli aggiornati.</li>
     <li><strong>Pagine orario del sito</strong>: anche le pagine orario del sito, se le apri, chiedono l'orario a Cineca dal tuo browser. Come per qualunque sito, quel servizio vede l'indirizzo IP del tuo dispositivo.</li>
     <li><strong>Aggiornamenti dell'app</strong>: a ogni apertura il telefono controlla se c'è un aggiornamento e, se c'è, lo scarica dall'indirizzo dell'app.</li>
     <li><strong>Aggiornamenti dal Play Store</strong>: se hai l'app dal Play Store e tocchi «Aggiorna dal Play Store», il telefono chiede a Google Play se c'è una versione nuova e, se c'è, Google Play la installa. Per rispondere Google Play riceve, come per ogni aggiornamento, alcune informazioni sul telefono e la versione dell'app; secondo Google sono cifrate, non le passa ad altri e le cancella dopo un periodo fisso. Succede solo quando tocchi il pulsante.</li>
-    <li><strong>Orari dei treni e piante</strong>: a ogni apertura il telefono controlla e, se serve, scarica dall'indirizzo dell'app gli orari programmati dei treni, le stazioni, le sedi e l'elenco delle piante dei piani; la pianta di un edificio la scarica quando la apri.</li>
-    <li><strong>Ritardi di Ferrotramviaria e Ferrovie Appulo Lucane</strong>: ad app aperta, nelle ore del treno che la giornata ti mostra, il telefono chiede il tempo reale direttamente ai loro siti, che vedono l'indirizzo IP e la stazione chiesta.</li>
-    <li><strong>Ritardi di Trenitalia</strong>: allo stesso modo, per i treni Trenitalia il telefono chiede l'andamento del treno direttamente a ViaggiaTreno, che vede l'indirizzo IP, il numero del treno e la sua stazione di partenza.</li>
+    <li><strong>Orari dei treni e piante</strong>: a ogni apertura il telefono controlla e, se serve, scarica dall'indirizzo dell'app gli orari programmati dei treni, le stazioni, le sedi e l'elenco delle piante dei piani; la pianta di un edificio la scarica quando la apri. Dalla 1.6.0 rilegge anche ad app chiusa, al massimo ogni 6 ore e solo quando deve aggiornare le lezioni o seguire un treno, un piccolo file uguale per tutti che dice quali funzioni sono accese.</li>
+    <li><strong>Ritardi di Ferrotramviaria e Ferrovie Appulo Lucane</strong>: ad app aperta, nelle ore del treno che la giornata ti mostra, il telefono chiede il tempo reale direttamente ai loro siti, che vedono l'indirizzo IP e la stazione chiesta. Dalla 1.6.0, se tieni accesi gli avvisi dei treni, lo chiede anche ad app chiusa, da un'ora prima della partenza del tuo treno fino all'arrivo.</li>
+    <li><strong>Ritardi di Trenitalia</strong>: allo stesso modo, per i treni Trenitalia il telefono chiede l'andamento del treno direttamente a ViaggiaTreno, che vede l'indirizzo IP, il numero del treno e la sua stazione di partenza. Dalla 1.6.0 anche ad app chiusa, negli stessi casi.</li>
     <li><strong>Avvisi sulla linea di RFI</strong>: ad app aperta, mentre la giornata di oggi ti mostra dei treni, al massimo ogni 3 minuti il telefono legge l'elenco pubblico degli avvisi sulla circolazione in Puglia di RFI (Rete Ferroviaria Italiana). L'elenco è lo stesso per tutti: RFI vede l'indirizzo IP, non la tua stazione né il tuo treno. Se tocchi un avviso si apre la sua pagina sul sito di RFI.</li>
     <li><strong>Mappa di Bari</strong>: quando apri la mappa, il telefono scarica dall'indirizzo dell'app le tessere e i dati degli edifici (i file stanno nel repo pubblico <em>mappa-sedi-universitarie</em>, su GitHub Pages).</li>
     <li><strong>Scioperi</strong>: una volta al giorno il telefono legge l'elenco pubblico degli scioperi del Ministero delle infrastrutture e dei trasporti, che vede l'indirizzo IP.</li>
   </ul>
-  <p>Promemoria e silenzioso a lezione funzionano sul telefono, senza Internet e senza mandare dati a nessuno.</p>
+  <p>Promemoria e silenzioso a lezione li fa il telefono, e a me non arriva niente. Fino alla versione 1.5.0 non usano Internet; dalla 1.6.0 si aggiornano una volta al giorno con l'orario chiesto a Cineca, come scritto sopra.</p>
   <p>Anche la copia nel calendario la fa il telefono, e l'app non manda niente a nessuno: le lezioni (nome del corso, orario, aule e docenti) finiscono nel calendario che scegli, e nella scelta vedi a quale account appartiene. Se è un calendario sincronizzato con un account, per esempio Google, è Android a mandare le lezioni copiate a quel servizio, come per ogni evento che ci scrivi; spesso è così anche per «Quello predefinito del telefono». Se non vuoi, scegli un calendario senza account, se il telefono ne ha uno, o lascia spenta la copia.</p>
 
   <h2 id="posizione">La posizione</h2>
@@ -249,7 +249,7 @@
   </table></div>
 
   <h2 id="tester">Se diventi tester</h2>
-  <p>Quando entri nel gruppo Google sciamn-tester vedo l'indirizzo del tuo account Google e lo aggiungo all'elenco dei tester in Google Play Console, solo per farti installare l'app in prova. Base: il tuo consenso (art. 6.1.a), che ritiri uscendo dal gruppo o scrivendomi. Lo tengo finché resti tester e lo tolgo al più tardi quando finisce la prova. Gruppo ed elenco stanno su Google, che tratta i dati secondo la sua <a href="https://policies.google.com/privacy?hl=it">informativa</a>.</p>
+  <p>Quando entri nel gruppo Google sciamn-tester vedo l'indirizzo del tuo account Google. Google Play usa il gruppo per sapere chi può installare l'app in prova: l'indirizzo serve solo a questo. Base: il tuo consenso (art. 6.1.a), che ritiri uscendo dal gruppo o scrivendomi. Lo tengo finché resti tester e lo tolgo al più tardi quando finisce la prova. Il gruppo sta su Google, che tratta i dati secondo la sua <a href="https://policies.google.com/privacy?hl=it">informativa</a>.</p>
 
   <h2 id="altri">Chi altro tocca questi dati</h2>
   <ul class="carta righe">
