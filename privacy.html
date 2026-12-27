@@ -100,7 +100,7 @@
   <div>
     <h1>Informativa privacy di Sciamn</h1>
     <!-- la data: si cambiano insieme datetime e testo, prima di ogni release che tratta dati in più -->
-    <p class="agg">Aggiornata il <time datetime="2026-12-26">26 dicembre 2026</time></p>
+    <p class="agg">Aggiornata il <time datetime="2026-12-27">27 dicembre 2026</time></p>
     <p class="meta">App non ufficiale, non collegata all'Università di Bari né al Politecnico di Bari.</p>
   </div>
 </header>
@@ -109,7 +109,8 @@
     <h2 id="breve">In breve</h2>
     <ul>
       <li>L'app funziona <strong>senza account</strong>. I tuoi corsi, le note e le impostazioni restano sul telefono.</li>
-      <li>Dall'app mi arriva qualcosa solo in tre casi: se mi scrivi tu da <em>Segnala</em>, e solo quello che scrivi; una volta al giorno un <strong>conteggio anonimo</strong>, senza nessun identificativo; e, con lo stesso interruttore, un <strong>rapporto tecnico</strong> se l'app si è bloccata o se gli orari dei treni non rispondono. L'interruttore è in Opzioni › Informazioni › Conteggio anonimo.</li>
+      <li>Dall'app mi arriva qualcosa solo in quattro casi: se mi scrivi tu da <em>Segnala</em>, e solo quello che scrivi; se tieni accesi gli <strong>avvisi dei cambi d'orario</strong>, quali calendari controllare, senza sapere chi li segue; una volta al giorno un <strong>conteggio anonimo</strong>, senza nessun identificativo; e, con lo stesso interruttore del conteggio, un <strong>rapporto tecnico</strong> se l'app si è bloccata o se gli orari dei treni non rispondono. L'interruttore del conteggio è in Opzioni › Informazioni › Conteggio anonimo.</li>
+      <li>Gli avvisi dei cambi d'orario passano da <strong>Google</strong>, che per consegnarli dà un codice all'app sul tuo telefono. Se li spegni, il codice si cancella.</li>
       <li>La <strong>posizione</strong> serve solo a disegnare il tuo punto sulla mappa: non esce dal telefono.</li>
       <li>Niente pubblicità né statistiche di terzi, e non vendo né cedo dati a nessuno.</li>
     </ul>
@@ -125,6 +126,7 @@
       <li><a href="#segnalazioni"><span>Le segnalazioni</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
       <li><a href="#conteggio"><span>Il conteggio anonimo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
       <li><a href="#errori"><span>I rapporti sugli errori</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+      <li><a href="#avvisi"><span>Gli avvisi dei cambi d'orario</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
       <li><a href="#tester"><span>Se diventi tester</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
       <li><a href="#altri"><span>Chi altro tocca questi dati</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
       <li><a href="#diritti"><span>I tuoi diritti</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
@@ -136,7 +138,7 @@
   <p>Mario Monterisi, che ha fatto l'app da solo, come privato. Contatto: <a href="mailto:contatti@mountrose.it">contatti@mountrose.it</a>.</p>
 
   <h2 id="telefono">Cosa resta sul tuo telefono</h2>
-  <p>Corsi scelti, filtri, iniziale del cognome, colori, note sui corsi, le modifiche che fai alle lezioni (aula, docente, ora, lezione annullata, recupero in un altro giorno, lezione online col suo link, che l'app ricorda per quell'insegnamento), promemoria, il calendario scelto per la copia delle lezioni (col nome dell'account a cui appartiene), orari già scaricati, stazione di casa, treni scelti, l'ultimo elenco degli scioperi e impostazioni sono salvati solo nella memoria dell'app sul telefono. Non li ricevo e non li vede nessun altro, salvo quello che copi tu nel calendario (più sotto). Se disinstalli l'app spariscono.</p>
+  <p>Corsi scelti, filtri, iniziale del cognome, colori, note sui corsi, le modifiche che fai alle lezioni (aula, docente, ora, lezione annullata, recupero in un altro giorno, lezione online col suo link, che l'app ricorda per quell'insegnamento), promemoria, il calendario scelto per la copia delle lezioni (col nome dell'account a cui appartiene), orari già scaricati, stazione di casa, treni scelti, l'ultimo elenco degli scioperi e impostazioni sono salvati solo nella memoria dell'app sul telefono. Non li ricevo e non li vede nessun altro, salvo quello che copi tu nel calendario e, se tieni accesi gli avvisi dei cambi d'orario, i calendari e le materie da controllare (tutti e due più sotto). Se disinstalli l'app spariscono.</p>
   <p>Per il conteggio anonimo (più sotto) il telefono tiene anche il giorno in cui hai installato l'app, il giorno dell'ultimo conteggio partito e, fino al conteggio successivo, il giorno in cui l'app ti ha proposto un treno, hai aperto il dettaglio di un treno o la giornata mostrava un treno scelto da te. Anche questi restano sul telefono: al server arriva solo la fascia d'anzianità, non le date.</p>
 
   <h2 id="terzi">A chi si collega l'app, senza passare da me</h2>
@@ -248,13 +250,47 @@
     </tbody>
   </table></div>
 
+  <h2 id="avvisi">Gli avvisi dei cambi d'orario</h2>
+  <p>Dalla versione dopo la 1.6.0 l'app può avvisarti quando una lezione cambia ora o aula, viene annullata o si aggiunge, anche ad app chiusa. Per farlo, il mio server controlla gli orari su Cineca e manda l'avviso tramite Firebase Cloud Messaging, il servizio di Google per le notifiche. Tutto quello che segue succede solo se tieni accesi questi avvisi; si spengono nelle Opzioni dell'app.</p>
+  <div class="carta tab"><table>
+    <thead><tr><th>Cosa</th><th>Perché e su quale base</th><th>Per quanto</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-e="Cosa">A me: i codici dei calendari che segui, al massimo tre, quando apri l'app. Nessun identificativo, né tuo né del telefono: il server tiene un elenco dei calendari da controllare, uguale se li segue una persona o cento</td>
+        <td data-e="Perché e su quale base">Sapere quali orari controllare. Base: darti il servizio che hai chiesto (art. 6.1.b GDPR).</td>
+        <td data-e="Per quanto">30 giorni dall'ultima volta che qualcuno ha aperto l'app con quel calendario</td>
+      </tr>
+      <tr>
+        <td data-e="Cosa">A Google: un codice che identifica l'app installata sul tuo telefono (ID di installazione Firebase), l'indirizzo IP e gli argomenti a cui l'app è iscritta. Un argomento è una sigla che sta per calendario, materia e gruppo della lezione, per esempio A-K. Non mando il tuo nome, i tuoi recapiti né l'iniziale del cognome, ma dai gruppi si può capire in quale fascia di lettere sei</td>
+        <td data-e="Perché e su quale base">Consegnare l'avviso ai telefoni giusti. Io non vedo il codice e non so chi è iscritto. Base: darti il servizio che hai chiesto (art. 6.1.b).</td>
+        <td data-e="Per quanto">Finché tieni accesi gli avvisi. Quando li spegni l'app chiede a Google di cancellare il codice, e Google lo toglie dai suoi sistemi entro 180 giorni. Se disinstalli l'app senza spegnerli, la cancellazione parte dopo 270 giorni senza uso</td>
+      </tr>
+      <tr>
+        <td data-e="Cosa">Il testo dell'avviso (per esempio «Analisi delle 11:00 annullata»)</td>
+        <td data-e="Perché e su quale base">È lo stesso per tutti quelli che seguono quella lezione. Passa dai server di Google su una connessione cifrata, ma Google può leggerlo. Base: darti il servizio che hai chiesto (art. 6.1.b).</td>
+        <td data-e="Per quanto">Sul mio server fino alla scadenza dell'avviso, poi cancellato</td>
+      </tr>
+      <tr>
+        <td data-e="Cosa">Indirizzo IP del telefono, quando mi manda i calendari</td>
+        <td data-e="Perché e su quale base">Solo per frenare chi ne manda troppi di fila (al massimo 10 al minuto). Non lo salvo e non lo leggo. Base: legittimo interesse (art. 6.1.f).</td>
+        <td data-e="Per quanto">Non conservato</td>
+      </tr>
+      <tr>
+        <td data-e="Cosa">Una riga tecnica per ogni invio dei calendari: esito e durata (senza calendari né IP)</td>
+        <td data-e="Perché e su quale base">Accorgermi se gli avvisi smettono di funzionare. Base: legittimo interesse (art. 6.1.f).</td>
+        <td data-e="Per quanto">3 giorni</td>
+      </tr>
+    </tbody>
+  </table></div>
+
   <h2 id="tester">Se diventi tester</h2>
   <p>Quando entri nel gruppo Google sciamn-tester vedo l'indirizzo del tuo account Google. Google Play usa il gruppo per sapere chi può installare l'app in prova: l'indirizzo serve solo a questo. Base: il tuo consenso (art. 6.1.a), che ritiri uscendo dal gruppo o scrivendomi. Lo tengo finché resti tester e lo tolgo al più tardi quando finisce la prova. Il gruppo sta su Google, che tratta i dati secondo la sua <a href="https://policies.google.com/privacy?hl=it">informativa</a>.</p>
 
   <h2 id="altri">Chi altro tocca questi dati</h2>
   <ul class="carta righe">
-    <li><strong>Cloudflare</strong> (Cloudflare, Inc.): fa girare il piccolo server che riceve le segnalazioni, il conteggio anonimo e i rapporti sugli errori e li conserva nel suo database, a cui accedo solo io dopo aver fatto l'accesso. Gestisce anche l'indirizzo sciamn.mountrose.it, da cui passano questa pagina, la pagina di download e gli scaricamenti dell'app: vede l'indirizzo IP di chi li chiede, come per qualunque sito, e io non lo ricevo. Tratta i dati per mio conto, come responsabile del trattamento, secondo il suo accordo sul trattamento dei dati.</li>
+    <li><strong>Cloudflare</strong> (Cloudflare, Inc.): fa girare il piccolo server che riceve le segnalazioni, il conteggio anonimo, i rapporti sugli errori e i calendari da controllare e li conserva nel suo database, a cui accedo solo io dopo aver fatto l'accesso. Gestisce anche l'indirizzo sciamn.mountrose.it, da cui passano questa pagina, la pagina di download e gli scaricamenti dell'app: vede l'indirizzo IP di chi li chiede, come per qualunque sito, e io non lo ricevo. Tratta i dati per mio conto, come responsabile del trattamento, secondo il suo accordo sul trattamento dei dati.</li>
     <li><strong>GitHub</strong> (GitHub, Inc.): ospita i file di questa pagina, della pagina di download, degli aggiornamenti dell'app, dei dati dei treni, delle piante e della mappa. Quando il telefono li scarica, l'indirizzo dell'app lo rimanda a GitHub, che quindi vede l'indirizzo IP del telefono, come per qualunque download; io non ricevo quei dati. È anche lo strumento, privato, in cui tengo l'elenco delle cose da sistemare: quando una segnalazione diventa un lavoro da fare, ci copio il testo che hai scritto e, se li hai allegati, versione dell'app e corsi, <em>mai il contatto</em>. Anche lì vale il limite dei 12 mesi dalla segnalazione: entro quella data elimino la voce.</li>
+    <li><strong>Google</strong> (Firebase Cloud Messaging): consegna gli avvisi dei cambi d'orario, solo se li tieni accesi. Tratta il codice dell'app per mio conto, come responsabile del trattamento, secondo le <a href="https://firebase.google.com/terms/data-processing-terms">sue condizioni</a>, e può farlo in qualunque paese in cui ha i suoi centri dati. Alcuni dati tecnici sull'uso del servizio, come l'indirizzo IP, li tratta anche per conto proprio, secondo la sua <a href="https://policies.google.com/privacy?hl=it">informativa</a>. Non uso Google Analytics.</li>
   </ul>
   <p>Sono tutte società statunitensi: i dati possono essere trasferiti negli Stati Uniti sulla base dell'EU-U.S. Data Privacy Framework e delle clausole contrattuali standard, come indicano le loro informative. Sulla validità del Data Privacy Framework è pendente un ricorso davanti alla Corte di giustizia dell'UE (causa C-703/25 P).</p>
   <p>Non vendo né cedo dati a nessuno, e non uso pubblicità né servizi di statistiche di terzi: il conteggio anonimo qui sopra è fatto da me, sul mio server.</p>
@@ -262,7 +298,7 @@
 
   <h2 id="diritti">I tuoi diritti</h2>
   <p>Puoi chiedermi di vedere, correggere o cancellare quello che mi hai mandato, di limitarne l'uso o di riceverne una copia in un formato leggibile, opporti al trattamento e ritirare il consenso, scrivendo a <a href="mailto:contatti@mountrose.it">contatti@mountrose.it</a>. Ritirare il consenso non rende illecito quello che è stato fatto prima. Se non hai lasciato un contatto, dimmi il giorno e cosa avevi scritto, così trovo il messaggio. Rispondo entro un mese.</p>
-  <p>Nessuno di questi dati è obbligatorio: senza segnalazioni e con l'interruttore del conteggio spento l'app funziona allo stesso modo. Non faccio profilazione e nessuna decisione che ti riguarda è presa in modo automatico.</p>
+  <p>Nessuno di questi dati è obbligatorio: senza segnalazioni, con l'interruttore del conteggio spento e senza avvisi dei cambi d'orario il resto dell'app funziona allo stesso modo. Non faccio profilazione e nessuna decisione che ti riguarda è presa in modo automatico.</p>
   <p>Se pensi che i tuoi dati siano trattati male puoi presentare reclamo al <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
 
   <h2 id="cambi">Cambi a questa pagina</h2>
