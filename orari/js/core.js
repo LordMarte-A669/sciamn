@@ -1378,6 +1378,7 @@
   function feedbackPayload(form, ctx) {
     const L = LIMITI_FEEDBACK;
     const p = { tipo: form.tipo, testo: String(form.testo || '').trim(), contatto: String(form.contatto || '').trim() };
+    if (form.file?.length) p.allegati = true; // i file partono dopo, col codice che risponde il Worker
     if (!form.allega) return p;
     p.app = { versione: String(ctx.versione || '').slice(0, L.versione), nativa: String(ctx.nativa || '').slice(0, L.versione), piattaforma: ctx.piattaforma };
     p.corsi = (ctx.corsi || []).filter((c) => typeof c === 'string' && c.length <= L.corso).slice(0, L.corsi);

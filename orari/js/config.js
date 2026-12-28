@@ -46,9 +46,8 @@
       // lì il manifest non c'è; una release nativa ci arriva solo quando Play è al 100% (docs/release.md)
       manifestOta: 'https://sciamn.mountrose.it/scarica/ota/manifest.json',
       otaDa: '1.4.0',
-      // Da dove possono venire bundle e APK citati nel manifest. Il manifest è uno per tutte le app installate e le
-      // vecchie accettano solo GitHub: `scripts/release/manifest.js` scrive ancora gli URL di GitHub, finché le
-      // versioni senza il primo prefisso non spariscono dal conteggio degli attivi.
+      // Da dove possono venire bundle e APK citati nel manifest. `scripts/release/manifest.js` scrive il primo;
+      // GitHub serve per i manifest pubblicati fino alla 1.6.0 e si toglie una release dopo (#158).
       prefissiBundle: ['https://sciamn.mountrose.it/scarica/', 'https://github.com/LordMarte-A669/sciamn/releases/download/'],
       // ultima APK pubblicata (la stessa della pagina di download)
       apk: 'https://sciamn.mountrose.it/scarica/apk'
@@ -56,7 +55,8 @@
     // segnalazioni dall'app (docs/feedback.md): URL pubblico del Worker, nessun segreto.
     // Vuoto = funzione nascosta (prima del deploy).
     feedback: {
-      url: 'https://sciamn.mountrose.it/api/v1/feedback'
+      url: 'https://sciamn.mountrose.it/api/v1/feedback',
+      mail: 'segnalazioni@mountrose.it'
     },
     // informativa privacy pubblica, pubblicata con la pagina di download
     privacy: 'https://sciamn.mountrose.it/privacy.html'
