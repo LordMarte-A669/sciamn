@@ -264,6 +264,20 @@
     return { anni: cals.length ? anniDi(cals) : anniScelti, anniCorsi, corsi: [...perCorso.keys()] };
   }
 
+  // I calendari degli altri anni dei corsi scelti, dove ognuno è di un anno solo (`y`) e si chiede da sé (senza `c`, che
+  // porta già tutto il corso): il Politecnico (#104). Se un anno ha il gruppo scelto («Cognome A-K») basta quello.
+  function calendariAltriAnni(cals) {
+    const out = [];
+    for (const [corso, scelti] of Map.groupBy(cals.filter((c) => c.y && !c.c), (c) => corsoDelCalendario(c.k))) {
+      const altri = (CATALOGO.calendari || []).filter((c) => c.y && !c.c && corsoDelCalendario(c.k) === corso && !scelti.some((s) => s.y === c.y));
+      for (const perAnno of Map.groupBy(altri, (c) => c.y).values()) {
+        const mio = perAnno.filter((c) => c.g && scelti.some((s) => s.g === c.g));
+        out.push(...(mio.length ? mio : perAnno).map((c) => ({ ...c })));
+      }
+    }
+    return out;
+  }
+
   const endpoint = (ateneo) => 'https://' + CONFIG.atenei[ateneo].host + '/api/Impegni/getImpegniCalendarioPubblico';
 
   /* ---------- richiesta all'API ---------- */
@@ -1465,7 +1479,7 @@
   return {
     CONFIG, CATALOGO, TIPI,
     dayKey, parseDayKey, addDays, startOfWeek, fmtTime,
-    chiaveCorso, calendario, calendariValidi, etichettaCalendario, cercaCorsi, siglaCorso, MAX_RISULTATI, risultatiScelta, tipiCorsi, DIPARTIMENTI, dipartimentiCorsi, dipartimentoCalendario, paginaCorso, anniPerCalendari, corsoDelCalendario, filtroAnni, endpoint,
+    chiaveCorso, calendario, calendariValidi, etichettaCalendario, cercaCorsi, siglaCorso, MAX_RISULTATI, risultatiScelta, tipiCorsi, DIPARTIMENTI, dipartimentiCorsi, dipartimentoCalendario, paginaCorso, anniPerCalendari, corsoDelCalendario, filtroAnni, calendariAltriAnni, endpoint,
     buildRequestBody, corpoRichiesta, intervalloSettimana, TETTO_PUBBLICA, urlPubblico, urlAula, dimezza, auleDaChiedere, eventiDelCalendario, daRicontrollare, conSospese, prettyName, titleCase, cleanPartizione, indirizziDa, normalizeEvent, normalizePublicEvent, normalizeResponse, normalizePublicResponse, mergeEvents, chiaveCopia, filtraCopie, unaPerLezione, dndWindows, promemoriaDi, lezioniPerGiornoRoma,
     rangeContains, partitionMatches, passes, applyFilters, codiciDi, listSubjects, listIndirizzi,
     groupByDay, nowState, minutesUntil, diffSchedules, toICS, foldLine,
