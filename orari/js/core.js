@@ -195,7 +195,24 @@
       if (!gruppi.has(g)) gruppi.set(g, nuovoGruppo(g, c, pagina));
       gruppi.get(g).varianti.push(c);
     }
-    return gruppi;
+    return separaOmonimi(gruppi);
+  }
+
+  // Due corsi diversi con lo stesso nome, tipo e sede (Farmacia 8173 e 8174, #106) in un gruppo solo darebbero ogni anno
+  // due volte, indistinguibile. Si riconoscono da lì, due codici con lo stesso anno e gruppo, e si separano per codice
+  // (`cod`, con la nota di Cineca `x` se c'è); codici diversi su anni diversi restano un corso solo.
+  const codiceVoce = (c) => c.k.split(':')[1];
+  function separaOmonimi(gruppi) {
+    const out = new Map();
+    for (const [id, g] of gruppi) {
+      const etichette = new Set(g.varianti.map((c) => [c.y || '', c.g || ''].join('|')));
+      if (etichette.size === g.varianti.length) { out.set(id, g); continue; }
+      for (const cod of uniq(g.varianti.map(codiceVoce))) {
+        const varianti = g.varianti.filter((c) => codiceVoce(c) === cod);
+        out.set(id + '|' + cod, { ...nuovoGruppo(id + '|' + cod, varianti[0], PAGINE[chiaveVoce(varianti[0].k)]), cod, x: varianti[0].x || '', varianti });
+      }
+    }
+    return out;
   }
   const nuovoGruppo = (id, c, pagina) => ({ id, a: c.a, n: c.n, t: c.t || '', s: c.s || '', d: pagina ? pagina[0] : -1, u: (pagina && pagina[1]) || '', varianti: [] });
 
@@ -764,6 +781,13 @@
     const set = new Set();
     for (const ev of filtraCopie(events, { ...f, indirizzo: '', miei: null, search: '' })) for (const i of ev.indirizzi || []) set.add(i);
     return Array.from(set).sort((a, b) => a.localeCompare(b, 'it'));
+  }
+
+  // L'indirizzo scelto non è fra quelli delle lezioni scaricate, che pure ne hanno altri: di solito Cineca l'ha
+  // rinominato (#106). Senza nessun indirizzo in giro (vacanze, sole lezioni comuni) non si può dire.
+  function indirizzoSparito(events, indirizzo) {
+    const tutti = indirizzo ? listIndirizzi(events, {}) : [];
+    return tutti.length > 0 && !tutti.includes(indirizzo);
   }
 
   /* ---------- raggruppamento e stato ---------- */
@@ -1481,7 +1505,7 @@
     dayKey, parseDayKey, addDays, startOfWeek, fmtTime,
     chiaveCorso, calendario, calendariValidi, etichettaCalendario, cercaCorsi, siglaCorso, MAX_RISULTATI, risultatiScelta, tipiCorsi, DIPARTIMENTI, dipartimentiCorsi, dipartimentoCalendario, paginaCorso, anniPerCalendari, corsoDelCalendario, filtroAnni, calendariAltriAnni, endpoint,
     buildRequestBody, corpoRichiesta, intervalloSettimana, TETTO_PUBBLICA, urlPubblico, urlAula, dimezza, auleDaChiedere, eventiDelCalendario, daRicontrollare, conSospese, prettyName, titleCase, cleanPartizione, indirizziDa, normalizeEvent, normalizePublicEvent, normalizeResponse, normalizePublicResponse, mergeEvents, chiaveCopia, filtraCopie, unaPerLezione, dndWindows, promemoriaDi, lezioniPerGiornoRoma,
-    rangeContains, partitionMatches, passes, applyFilters, codiciDi, listSubjects, listIndirizzi,
+    rangeContains, partitionMatches, passes, applyFilters, codiciDi, listSubjects, listIndirizzi, indirizzoSparito,
     groupByDay, nowState, minutesUntil, diffSchedules, toICS, foldLine,
     walkMinutes, walkMetres, dayPlan, commute, N_COLORI, courseColor, coloreCss, courseInfo, roomKey,
     TINTE, luminanza, contrasto, mazzetta, nomeColore, partizioniDaMostrare, tipoDaMostrare, etichettaTipo,
