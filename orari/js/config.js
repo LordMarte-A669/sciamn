@@ -58,6 +58,9 @@
       url: 'https://sciamn.mountrose.it/api/v1/feedback',
       mail: 'segnalazioni@mountrose.it'
     },
+    // Build pubblica: nel repo resta false, lo accende la CI (scripts/release/segno.js). Senza, l'app non manda né il
+    // conteggio né gli errori: emulatore e build di prova non finiscono nei numeri degli utenti (#159).
+    pubblica: false,
     // informativa privacy pubblica, pubblicata con la pagina di download
     privacy: 'https://sciamn.mountrose.it/privacy.html'
   };
